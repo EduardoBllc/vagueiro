@@ -100,3 +100,27 @@ func TestErroDeRotaSegueOFormatoDaApi(t *testing.T) {
 		})
 	}
 }
+
+// RNF25, RNF26
+func TestRespostaAbortadaDePropositoNaoViraErroNoLog(t *testing.T) {
+	var log bytes.Buffer
+	abortar := func() error { panic(http.ErrAbortHandler) }
+	app := httptest.NewServer(servidor.NovoCom(slog.New(slog.NewTextHandler(&log, nil)), apiQueFalha{abortar}))
+	defer app.Close()
+	requisicao, err := http.NewRequestWithContext(t.Context(), http.MethodGet, app.URL+rotaSaude, http.NoBody)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	resposta, err := app.Client().Do(requisicao)
+
+	if err == nil {
+		_ = resposta.Body.Close()
+		t.Errorf("status = %d, esperada a conexão abortada", resposta.StatusCode)
+	}
+	// Espera o servidor terminar de gravar o log.
+	app.Close()
+	if linhas := strings.Count(log.String(), "\n"); linhas != 1 || strings.Contains(log.String(), "level=ERROR") {
+		t.Errorf("log = %q, esperada só a linha da requisição", log.String())
+	}
+}

@@ -2,6 +2,7 @@ package servidor
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -41,6 +42,8 @@ func (e erros) requisicaoInvalida(w http.ResponseWriter, r *http.Request, _ erro
 	e.responder(w, r, http.StatusBadRequest, detalheRequisicaoInvalida)
 }
 
+// inesperado grava a causa inteira: mensagem de erro e valor de panic nunca podem levar conteúdo da
+// pessoa nem credencial (RNF07).
 func (e erros) inesperado(w http.ResponseWriter, r *http.Request, causa error) {
 	e.registro.LogAttrs(r.Context(), slog.LevelError, "erro inesperado",
 		slog.String("metodo", r.Method),
@@ -55,9 +58,15 @@ func (e erros) inesperado(w http.ResponseWriter, r *http.Request, causa error) {
 func comRecuperacao(e erros, proximo http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		defer func() {
-			if causa := recover(); causa != nil {
-				e.inesperado(w, r, fmt.Errorf("panic: %v", causa))
+			causa := recover()
+			if causa == nil {
+				return
 			}
+			// Panic com que o net/http aborta uma resposta de propósito.
+			if err, ok := causa.(error); ok && errors.Is(err, http.ErrAbortHandler) {
+				panic(causa)
+			}
+			e.inesperado(w, r, fmt.Errorf("panic: %v", causa))
 		}()
 		proximo.ServeHTTP(w, r)
 	})
