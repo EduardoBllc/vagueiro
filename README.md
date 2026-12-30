@@ -17,3 +17,13 @@ go run ./cmd/vagueiro
 ```
 
 Ela responde em <http://127.0.0.1:7070/api/health>.
+
+O web precisa do [pnpm](https://pnpm.io/installation), que baixa sozinho as versões dele mesmo e do
+Node fixadas em [web/package.json](web/package.json):
+
+```sh
+cd web
+pnpm install && pnpm start
+```
+
+A página abre em <http://localhost:4200>.
