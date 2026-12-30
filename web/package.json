@@ -10,7 +10,8 @@
     "typecheck": "ngc -p tsconfig.app.json --noEmit && ngc -p tsconfig.spec.json --noEmit",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "gerar": "openapi-typescript ../openapi.yaml --enum --output src/app/contrato/contrato.gen.ts"
   },
   "private": true,
   "packageManager": "pnpm@12.23.0",
@@ -46,6 +47,7 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "jsdom": "^31.0.0",
+    "openapi-typescript": "^7.13.0",
     "postcss": "^8.5.35",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.3.5",

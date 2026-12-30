@@ -2,20 +2,22 @@
 package servidor
 
 import (
-	"io"
+	"context"
 	"log/slog"
 	"net/http"
+
+	"github.com/EduardoBllc/vagueiro/api/internal/contrato"
 )
+
+type api struct{}
 
 // Novo devolve o handler com todas as rotas da api, que grava cada requisição em registro.
 func Novo(registro *slog.Logger) http.Handler {
-	rotas := http.NewServeMux()
-	rotas.HandleFunc("GET /api/health", saude)
-	return comRegistro(registro, rotas)
+	return comRegistro(registro, contrato.Handler(contrato.NewStrictHandler(api{}, nil)))
 }
 
-func saude(w http.ResponseWriter, _ *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-	// Falha aqui é a conexão que caiu: não há mais a quem responder.
-	_, _ = io.WriteString(w, `{"status":"ok"}`)
+func (api) ConsultarSaude(
+	context.Context, contrato.ConsultarSaudeRequestObject,
+) (contrato.ConsultarSaudeResponseObject, error) {
+	return contrato.ConsultarSaude200JSONResponse{Status: contrato.SaudeStatusOk}, nil
 }

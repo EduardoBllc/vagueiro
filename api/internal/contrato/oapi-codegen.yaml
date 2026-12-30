@@ -1,0 +1,8 @@
+package: contrato
+output: contrato.gen.go
+generate:
+  models: true
+  std-http-server: true
+  strict-server: true
+compatibility:
+  always-prefix-enum-values: true
