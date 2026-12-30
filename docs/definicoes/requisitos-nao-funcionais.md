@@ -50,6 +50,8 @@
 - **RNF19** — Web em Angular com Spartan UI e pnpm.
 - **RNF20** — O contrato entre api e web é um arquivo OpenAPI escrito antes do código. Dele são gerados
   os tipos dos dois lados.
+- **RNF29** — Toda dependência é declarada na versão exata, sem faixa nem versão móvel: pacotes,
+  ferramentas, imagens e actions do CI.
 
 ## Dados
 

@@ -1,6 +1,8 @@
 packages:
   - '.'
 
+savePrefix: ''
+
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false
