@@ -103,5 +103,7 @@ antes de confirmar.
 
 ### 9. Merge e depois
 
-O merge é do dono do repo, sempre por rebase. O GitHub apaga a branch remota no merge; apague a
-local e a worktree, se usou uma. Quando a última sub-issue de uma issue mãe fecha, feche a mãe.
+O merge é do dono do repo, sempre por rebase. A `main` só recebe mudança por PR, atualizado com
+ela e com os checks verdes. A revisão por IA não bloqueia. O GitHub apaga a branch remota no
+merge; apague a local e a worktree, se usou uma. Quando a última sub-issue de uma issue mãe
+fecha, feche a mãe.
