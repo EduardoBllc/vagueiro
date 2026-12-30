@@ -1,0 +1,46 @@
+version: 2
+
+updates:
+  - package-ecosystem: gomod
+    directories:
+      - /api
+      - /api/ferramentas/*
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build(api)
+    groups:
+      go:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build(web)
+    groups:
+      pnpm:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      # À parte, para uma versão principal que quebre não segurar as correções.
+      pnpm-principais:
+        patterns: ["*"]
+        update-types: [major]
+    ignore:
+      # Cada versão do Angular aceita só algumas secundárias do TypeScript.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Acompanha a versão principal do Node, fixada no package.json.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
