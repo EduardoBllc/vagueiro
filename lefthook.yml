@@ -13,3 +13,23 @@ pre-commit:
   jobs:
     - name: segredos
       run: gitleaks git --pre-commit --staged --redact --no-banner
+    - name: api
+      root: api/
+      glob: "*.go"
+      group:
+        piped: true
+        jobs:
+          - name: formatação
+            run: go tool -modfile=ferramentas/golangci-lint.mod golangci-lint fmt --diff {staged_files}
+          # O golangci-lint só aceita arquivos de um mesmo pacote; por diretório, aceita vários.
+          - name: lint
+            run: go tool -modfile=ferramentas/golangci-lint.mod golangci-lint run $(dirname {staged_files} | sort -u)
+    - name: web
+      root: web/
+      group:
+        jobs:
+          - name: formatação
+            run: pnpm exec prettier --check --ignore-unknown {staged_files}
+          - name: lint
+            glob: "*.{ts,js,html}"
+            run: pnpm exec eslint --max-warnings 0 --no-warn-ignored {staged_files}
