@@ -70,7 +70,7 @@ type SaudeStatus string
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
-	// ConsultarSaude Diz se a api está no ar.
+	// ConsultarSaude Diz se a api e o banco estão no ar.
 	// (GET /api/health)
 	ConsultarSaude(w http.ResponseWriter, r *http.Request)
 }
@@ -246,6 +246,22 @@ func (response ConsultarSaude200JSONResponse) VisitConsultarSaudeResponse(w http
 	return err
 }
 
+type ConsultarSaude503ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response ConsultarSaude503ApplicationProblemPlusJSONResponse) VisitConsultarSaudeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ConsultarSaudedefaultApplicationProblemPlusJSONResponse struct {
 	Body       Erro
 	StatusCode int
@@ -265,7 +281,7 @@ func (response ConsultarSaudedefaultApplicationProblemPlusJSONResponse) VisitCon
 
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
-	// ConsultarSaude Diz se a api está no ar.
+	// ConsultarSaude Diz se a api e o banco estão no ar.
 	// (GET /api/health)
 	ConsultarSaude(ctx context.Context, request ConsultarSaudeRequestObject) (ConsultarSaudeResponseObject, error)
 }

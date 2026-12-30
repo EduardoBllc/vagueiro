@@ -25,7 +25,7 @@ func pedirAoApp(t *testing.T, metodo, caminho string) *httptest.ResponseRecorder
 	}
 	resposta := httptest.NewRecorder()
 	requisicao := httptest.NewRequestWithContext(t.Context(), metodo, enderecoDoApp+caminho, nil)
-	servidor.Novo(slog.New(slog.DiscardHandler), web).ServeHTTP(resposta, requisicao)
+	servidor.Novo(slog.New(slog.DiscardHandler), abrirBanco(t, t.TempDir()), web).ServeHTTP(resposta, requisicao)
 	return resposta
 }
 

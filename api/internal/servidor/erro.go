@@ -16,6 +16,7 @@ const (
 	detalheRotaInexistente    = "Este endereço não existe."
 	detalheMetodoNaoAceito    = "Este endereço não aceita esta operação."
 	detalheOrigemRecusada     = "O vagueiro só atende a própria página, em http://127.0.0.1 ou http://localhost."
+	detalheBancoForaDoAr      = "O banco de dados não está acessível. Os detalhes estão no log do vagueiro."
 	detalheInesperado         = "Ocorreu um erro inesperado. Os detalhes estão no log do vagueiro."
 )
 
@@ -27,14 +28,18 @@ type erros struct {
 func (e erros) responder(w http.ResponseWriter, r *http.Request, status int, detalhe string) {
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(status)
-	err := json.NewEncoder(w).Encode(contrato.Erro{
+	err := json.NewEncoder(w).Encode(novoErro(status, detalhe))
+	if err != nil {
+		e.registro.LogAttrs(r.Context(), slog.LevelWarn, "resposta de erro não enviada", slog.Any("erro", err))
+	}
+}
+
+func novoErro(status int, detalhe string) contrato.Erro {
+	return contrato.Erro{
 		Type:   contrato.ErroTypeAboutBlank,
 		Title:  http.StatusText(status),
 		Status: status,
 		Detail: detalhe,
-	})
-	if err != nil {
-		e.registro.LogAttrs(r.Context(), slog.LevelWarn, "resposta de erro não enviada", slog.Any("erro", err))
 	}
 }
 
