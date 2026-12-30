@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info:
+  title: vagueiro
+  description: Contrato entre a api e o web (RNF20).
+  version: 0.0.0
+paths:
+  /api/health:
+    get:
+      operationId: consultarSaude
+      summary: Diz se a api está no ar.
+      responses:
+        "200":
+          description: A api está no ar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Saude"
+components:
+  schemas:
+    Saude:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok]

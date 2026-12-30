@@ -58,3 +58,10 @@ pnpm typecheck && pnpm lint && pnpm format:check
 ```
 
 `pnpm format` corrige a formatação.
+
+O contrato entre os dois é o [openapi.yaml](openapi.yaml). Depois de mudá-lo, gere de novo os tipos da
+api e do web, com o [just](https://just.systems/man/en/packages.html), e versione o resultado:
+
+```sh
+just gerar
+```
