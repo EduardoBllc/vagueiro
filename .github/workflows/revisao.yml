@@ -2,6 +2,7 @@ name: Revisão IA
 
 # Sem a variável AGENTE_APP_SLUG (bot de agente), revisa ao abrir o PR e no comentário
 # `@claude review` do dono; com ela, também a cada push do bot.
+# PR do Dependabot não recebe os segredos: só é revisado pelo comentário.
 on:
   pull_request:
     types: [opened, ready_for_review, synchronize]
@@ -12,6 +13,7 @@ jobs:
   revisao:
     if: >-
       (github.event_name == 'pull_request' && github.event.pull_request.draft == false &&
+       github.event.pull_request.user.login != 'dependabot[bot]' &&
        (github.event.action != 'synchronize' ||
         github.event.pull_request.user.login == format('{0}[bot]', vars.AGENTE_APP_SLUG))) ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
