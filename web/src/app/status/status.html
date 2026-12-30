@@ -1,0 +1,18 @@
+<main class="mx-auto flex min-h-dvh max-w-xl flex-col items-start justify-center gap-4 p-6">
+  <h1 class="text-3xl font-semibold">Status</h1>
+  <div role="status">
+    @if (consulta.isLoading()) {
+      <p class="text-muted-foreground">Verificando…</p>
+    } @else if (falha(); as mensagem) {
+      <p class="text-destructive font-medium">Fora do ar</p>
+      <p class="text-muted-foreground">{{ mensagem }}</p>
+    } @else {
+      <p class="font-medium">Tudo no ar</p>
+      <p class="text-muted-foreground">O vagueiro e o banco de dados estão respondendo.</p>
+    }
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button hlmBtn type="button" (click)="consulta.reload()">Verificar de novo</button>
+    <a hlmBtn variant="outline" routerLink="/">Voltar ao início</a>
+  </div>
+</main>
