@@ -14,6 +14,7 @@ conteúdo está nas fontes abaixo, não aqui.
 | O que é o projeto | [README.md](README.md) |
 | Fluxo de desenvolvimento (da issue ao merge) | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Definições (glossário, RN, RF, RNF) | [docs/definicoes/](docs/definicoes/) |
+| Estratégia de testes (camadas, dublês, citação das definições) | [docs/testes.md](docs/testes.md) |
 | Trabalho a fazer, pendências e dívidas | issues e milestones do GitHub, nunca arquivos do repo |
 
 ## Regras
