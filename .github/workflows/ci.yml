@@ -59,10 +59,10 @@ jobs:
           go-version-file: api/go.mod
           cache-dependency-path: |
             api/go.sum
-            api/ferramentas/*.sum
+            api/ferramentas/*/go.sum
 
       - name: Lint e formatação
-        run: go tool -modfile=ferramentas/golangci-lint.mod golangci-lint run
+        run: go tool -modfile=ferramentas/golangci-lint/go.mod golangci-lint run
 
       - name: Testes
         if: ${{ !cancelled() && steps.go.outcome == 'success' }}
@@ -70,7 +70,7 @@ jobs:
 
       - name: Vulnerabilidades
         if: ${{ !cancelled() && steps.go.outcome == 'success' }}
-        run: go tool -modfile=ferramentas/govulncheck.mod govulncheck ./...
+        run: go tool -modfile=ferramentas/govulncheck/go.mod govulncheck ./...
 
   web:
     needs: mudancas
