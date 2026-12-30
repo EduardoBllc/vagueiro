@@ -8,15 +8,16 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"github.com/EduardoBllc/vagueiro/api/internal/servidor"
 )
 
 func TestSaudeRespondeOk(t *testing.T) {
 	resposta := httptest.NewRecorder()
-	requisicao := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/api/health", nil)
+	requisicao := httptest.NewRequestWithContext(t.Context(), http.MethodGet, enderecoDoApp+rotaSaude, nil)
 
-	servidor.Novo(slog.New(slog.DiscardHandler)).ServeHTTP(resposta, requisicao)
+	servidor.Novo(slog.New(slog.DiscardHandler), fstest.MapFS{}).ServeHTTP(resposta, requisicao)
 
 	if resposta.Code != http.StatusOK {
 		t.Fatalf("status = %d, esperado %d", resposta.Code, http.StatusOK)
@@ -40,14 +41,14 @@ func TestCadaRequisicaoGeraUmaLinhaDeLog(t *testing.T) {
 	}{
 		"rota existente":   {http.MethodGet, "/api/health", []string{"metodo=GET", "rota=/api/health", "status=200", "duracao="}},
 		"HEAD em rota GET": {http.MethodHead, "/api/health", []string{"metodo=HEAD", "rota=/api/health", "status=200"}},
-		"rota inexistente": {http.MethodGet, "/api/nada", []string{"metodo=GET", "status=404", "duracao="}},
+		"rota inexistente": {http.MethodGet, rotaInexistente, []string{"metodo=GET", "status=404", "duracao="}},
 	}
 	for nome, caso := range casos {
 		t.Run(nome, func(t *testing.T) {
 			var saida bytes.Buffer
-			requisicao := httptest.NewRequestWithContext(t.Context(), caso.metodo, caso.caminho+"?q=privado", nil)
+			requisicao := httptest.NewRequestWithContext(t.Context(), caso.metodo, enderecoDoApp+caso.caminho+"?q=privado", nil)
 
-			servidor.Novo(slog.New(slog.NewTextHandler(&saida, nil))).ServeHTTP(httptest.NewRecorder(), requisicao)
+			servidor.Novo(slog.New(slog.NewTextHandler(&saida, nil)), fstest.MapFS{}).ServeHTTP(httptest.NewRecorder(), requisicao)
 
 			linha := saida.String()
 			if strings.Count(linha, "\n") != 1 {

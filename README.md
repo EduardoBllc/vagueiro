@@ -36,6 +36,12 @@ Antes do PR, rode o portão local. A primeira execução demora mais, porque com
 just verificar
 ```
 
+Para compilar o executável único, com a api e o web embutido, em `api/bin/vagueiro`:
+
+```sh
+just compilar
+```
+
 `just` sem argumento lista todos os comandos.
 
 ### Configuração
