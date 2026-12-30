@@ -13,6 +13,9 @@ pre-commit:
   jobs:
     - name: segredos
       run: gitleaks git --pre-commit --staged --redact --no-banner
+    - name: versões exatas
+      glob: web/package.json
+      run: python3 .github/scripts/verificar_versoes.py {staged_files}
     - name: api
       root: api/
       glob: "*.go"
