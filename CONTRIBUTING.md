@@ -83,6 +83,9 @@ Antes do PR, tudo verde:
 just verificar
 ```
 
+O CI repete no PR as verificações do portão e dos hooks, só nos componentes que a mudança alcança, e
+confere também o código gerado e as vulnerabilidades das dependências da api.
+
 ### 7. Pull request
 
 O corpo segue o [template](.github/pull_request_template.md): `Closes #N` (ou `Parte de #N`),

@@ -1,0 +1,202 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Filtro por job, e não `paths` no gatilho: check obrigatório de workflow que não dispara trava o
+  # merge, e o de job pulado passa.
+  mudancas:
+    runs-on: ubuntu-26.04
+    outputs:
+      api: ${{ steps.comparar.outputs.api }}
+      web: ${{ steps.comparar.outputs.web }}
+      contrato: ${{ steps.comparar.outputs.contrato }}
+      e2e: ${{ steps.comparar.outputs.e2e }}
+    steps:
+      # O checkout é do merge do PR com a base: o primeiro pai é a base.
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+
+      - id: comparar
+        run: |
+          comparar() {
+            saida=$1
+            shift
+            if git diff --quiet HEAD^1 HEAD -- .github/workflows/ci.yml justfile "$@"; then
+              echo "$saida=false"
+            else
+              echo "$saida=true"
+            fi | tee -a "$GITHUB_OUTPUT"
+          }
+          comparar api api
+          comparar web web .github/scripts/verificar_versoes.py
+          comparar contrato openapi.yaml api/go.mod api/internal/banco api/internal/contrato \
+            web/package.json web/pnpm-lock.yaml web/src/app/contrato
+          comparar e2e api web
+
+  api:
+    needs: mudancas
+    if: needs.mudancas.outputs.api == 'true'
+    runs-on: ubuntu-26.04
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - id: go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: |
+            api/go.sum
+            api/ferramentas/*.sum
+
+      - name: Lint e formatação
+        run: go tool -modfile=ferramentas/golangci-lint.mod golangci-lint run
+
+      - name: Testes
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: go test ./...
+
+      - name: Vulnerabilidades
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: go tool -modfile=ferramentas/govulncheck.mod govulncheck ./...
+
+  web:
+    needs: mudancas
+    if: needs.mudancas.outputs.web == 'true'
+    runs-on: ubuntu-26.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Versões exatas
+        run: python3 ../.github/scripts/verificar_versoes.py package.json
+
+      - id: pnpm
+        if: ${{ !cancelled() }}
+        uses: pnpm/setup@v3.2.0
+        with:
+          working-directory: web
+          require-lockfile: true
+          cache: true
+
+      - name: Tipos
+        if: ${{ !cancelled() && steps.pnpm.outcome == 'success' }}
+        run: pnpm typecheck
+
+      - name: Lint
+        if: ${{ !cancelled() && steps.pnpm.outcome == 'success' }}
+        run: pnpm lint
+
+      - name: Formatação
+        if: ${{ !cancelled() && steps.pnpm.outcome == 'success' }}
+        run: pnpm format:check
+
+      - name: Testes
+        if: ${{ !cancelled() && steps.pnpm.outcome == 'success' }}
+        run: pnpm test --watch=false
+
+  contrato:
+    needs: mudancas
+    if: needs.mudancas.outputs.contrato == 'true'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+
+      - uses: pnpm/setup@v3.2.0
+        with:
+          working-directory: web
+          require-lockfile: true
+          cache: true
+
+      - uses: extractions/setup-just@v4.0.0
+        with:
+          just-version: 1.60.0
+
+      - run: just gerar
+
+      - name: Código gerado em dia
+        run: |
+          git add --intent-to-add .
+          if ! git diff --exit-code; then
+            echo "::error::Código gerado desatualizado: rode just gerar e versione o resultado."
+            exit 1
+          fi
+
+  e2e:
+    needs: mudancas
+    if: needs.mudancas.outputs.e2e == 'true'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+
+      - uses: pnpm/setup@v3.2.0
+        with:
+          working-directory: web
+          require-lockfile: true
+          cache: true
+
+      - uses: extractions/setup-just@v4.0.0
+        with:
+          just-version: 1.60.0
+
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+        working-directory: web
+
+      - run: just testar-e2e
+
+      - if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: resultados-e2e
+          path: web/test-results
+          if-no-files-found: ignore
+
+  padroes:
+    # O Dependabot nomeia as próprias branches.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-26.04
+    env:
+      BRANCH: ${{ github.head_ref }}
+      BASE: ${{ github.event.pull_request.base.sha }}
+      PONTA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Nome da branch
+        run: echo "- $PONTA refs/heads/$BRANCH -" | sh .github/scripts/verificar_branch.sh
+
+      - name: Mensagens dos commits
+        if: ${{ !cancelled() }}
+        run: |
+          falhou=0
+          for commit in $(git rev-list "$BASE..$PONTA"); do
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/mensagem"
+            sh .github/scripts/verificar_commit.sh "$RUNNER_TEMP/mensagem" || falhou=1
+          done
+          exit $falhou
