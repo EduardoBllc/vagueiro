@@ -27,6 +27,9 @@ just preparar
 just rodar
 ```
 
+O `just preparar` também baixa o navegador dos testes de ponta a ponta, do
+[Playwright](https://playwright.dev/docs/browsers).
+
 A página abre em <http://localhost:4200>, que repassa `/api` para a api. Ela responde em <http://127.0.0.1:7070/api/health>.
 
 Antes do PR, rode o portão local. A primeira execução demora mais, porque compila o
