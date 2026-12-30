@@ -68,6 +68,9 @@ it('mostra a vaga eliminada com o motivo', () => {
 
 Teste de detalhe técnico que nenhum item define fica sem citação.
 
+`just definicoes-sem-teste` lista os itens que nenhum teste cita. Ele só informa: nem todo item se prova
+com teste.
+
 ## O que não entra na suíte
 
 - Teste que só prova que uma alteração foi feita: nome removido, arquivo que não existe mais, opção que

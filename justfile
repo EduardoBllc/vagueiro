@@ -45,6 +45,10 @@ testar-api:
 testar-web:
     cd web && pnpm test --watch=false
 
+# Lista as definições que nenhum teste cita.
+definicoes-sem-teste:
+    @python3 .github/scripts/definicoes_sem_teste.py
+
 # Corrige a formatação.
 formatar:
     cd api && go tool -modfile=ferramentas/golangci-lint.mod golangci-lint fmt
