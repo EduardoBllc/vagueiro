@@ -17,12 +17,16 @@ func comRegistro(registro *slog.Logger, proximo http.Handler) http.Handler {
 
 		registro.LogAttrs(r.Context(), slog.LevelInfo, "requisição",
 			slog.String("metodo", r.Method),
-			// O padrão da rota, e não a URL, que pode levar conteúdo da pessoa (RNF07).
-			slog.String("rota", r.Pattern[strings.Index(r.Pattern, " ")+1:]),
+			atributoRota(r),
 			slog.Int("status", resposta.statusFinal()),
 			slog.Duration("duracao", time.Since(inicio)),
 		)
 	})
+}
+
+// atributoRota usa o padrão da rota, e não a URL, que pode levar conteúdo da pessoa (RNF07).
+func atributoRota(r *http.Request) slog.Attr {
+	return slog.String("rota", r.Pattern[strings.Index(r.Pattern, " ")+1:])
 }
 
 type respostaObservada struct {

@@ -15,8 +15,33 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Saude"
+        default:
+          $ref: "#/components/responses/Erro"
 components:
+  responses:
+    Erro:
+      description: Todo erro da api, no formato Problem Details (RFC 9457, RNF26).
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Erro"
   schemas:
+    Erro:
+      type: object
+      required: [type, title, status, detail]
+      properties:
+        type:
+          type: string
+          description: Sempre about:blank, porque o status HTTP já identifica o tipo do erro.
+          enum: ["about:blank"]
+        title:
+          type: string
+          description: Nome padrão do status HTTP.
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Mensagem legível, que o web mostra. Nunca leva conteúdo da pessoa (RNF07).
     Saude:
       type: object
       required: [status]

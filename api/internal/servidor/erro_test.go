@@ -1,0 +1,102 @@
+package servidor_test
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+
+	"github.com/EduardoBllc/vagueiro/api/internal/contrato"
+	"github.com/EduardoBllc/vagueiro/api/internal/servidor"
+)
+
+const rotaSaude = "/api/health"
+
+type apiQueFalha struct {
+	falhar func() error
+}
+
+func (a apiQueFalha) ConsultarSaude(
+	context.Context, contrato.ConsultarSaudeRequestObject,
+) (contrato.ConsultarSaudeResponseObject, error) {
+	return nil, a.falhar()
+}
+
+func conferirErro(t *testing.T, resposta *httptest.ResponseRecorder, status int) {
+	t.Helper()
+	if resposta.Code != status {
+		t.Errorf("status = %d, esperado %d", resposta.Code, status)
+	}
+	if tipo := resposta.Header().Get("Content-Type"); tipo != "application/problem+json" {
+		t.Errorf("Content-Type = %q", tipo)
+	}
+	var erro contrato.Erro
+	if err := json.Unmarshal(resposta.Body.Bytes(), &erro); err != nil {
+		t.Fatalf("corpo %q não é um erro: %v", resposta.Body, err)
+	}
+	if !erro.Type.Valid() || erro.Status != status || erro.Title != http.StatusText(status) || erro.Detail == "" {
+		t.Errorf("erro fora do formato: %+v", erro)
+	}
+}
+
+// RNF26 e RNF07.
+func TestErroInesperadoResponde500ComStackTraceSoNoLog(t *testing.T) {
+	const causa = "causa interna"
+	casos := map[string]func() error{
+		"erro devolvido": func() error { return errors.New(causa) },
+		"panic":          func() error { panic(causa) },
+	}
+	for nome, falhar := range casos {
+		t.Run(nome, func(t *testing.T) {
+			var log bytes.Buffer
+			resposta := httptest.NewRecorder()
+			requisicao := httptest.NewRequestWithContext(t.Context(), http.MethodGet, rotaSaude, nil)
+
+			servidor.NovoCom(slog.New(slog.NewTextHandler(&log, nil)), apiQueFalha{falhar}).ServeHTTP(resposta, requisicao)
+
+			corpo := resposta.Body.String()
+			conferirErro(t, resposta, http.StatusInternalServerError)
+			if strings.Contains(corpo, causa) || strings.Contains(corpo, "goroutine") {
+				t.Errorf("a resposta expõe a causa: %s", corpo)
+			}
+			for _, trecho := range []string{causa, "goroutine", "level=ERROR", "status=500"} {
+				if !strings.Contains(log.String(), trecho) {
+					t.Errorf("log = %q, sem %q", log.String(), trecho)
+				}
+			}
+		})
+	}
+}
+
+// RNF26.
+func TestErroDeRotaSegueOFormatoDaApi(t *testing.T) {
+	casos := map[string]struct {
+		metodo  string
+		caminho string
+		status  int
+		allow   string
+	}{
+		"rota inexistente": {http.MethodGet, "/api/nada", http.StatusNotFound, ""},
+		"método não aceito": {
+			http.MethodPost, rotaSaude, http.StatusMethodNotAllowed, "GET, HEAD",
+		},
+	}
+	for nome, caso := range casos {
+		t.Run(nome, func(t *testing.T) {
+			resposta := httptest.NewRecorder()
+			requisicao := httptest.NewRequestWithContext(t.Context(), caso.metodo, caso.caminho, nil)
+
+			servidor.Novo(slog.New(slog.DiscardHandler)).ServeHTTP(resposta, requisicao)
+
+			conferirErro(t, resposta, caso.status)
+			if allow := resposta.Header().Get("Allow"); allow != caso.allow {
+				t.Errorf("Allow = %q, esperado %q", allow, caso.allow)
+			}
+		})
+	}
+}
