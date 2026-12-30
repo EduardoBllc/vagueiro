@@ -30,6 +30,11 @@ que roda, e a variável de ambiente de mesmo nome vence o arquivo.
 
 A api responde em <http://127.0.0.1:7070/api/health>.
 
+O banco SQLite fica na pasta de dados, e as migrações pendentes são aplicadas quando o app inicia. Elas
+ficam em [api/internal/banco/migracoes/](api/internal/banco/migracoes/), e as consultas, em
+[api/internal/banco/consultas/](api/internal/banco/consultas/). Depois de mudar um `.sql`, rode `just gerar`
+e versione o resultado.
+
 Verificações da api, com o [golangci-lint](https://golangci-lint.run) na versão fixada em
 [api/ferramentas/](api/ferramentas/). A primeira execução demora mais, porque o compila:
 

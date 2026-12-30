@@ -1,4 +1,4 @@
-# Gera os tipos da api e do web a partir do openapi.yaml.
+# Gera os tipos do openapi.yaml, na api e no web, e as consultas do sqlc.
 gerar:
     cd api && go generate ./...
     cd web && pnpm gerar
