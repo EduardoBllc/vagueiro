@@ -25,12 +25,34 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Erro: {
+            /**
+             * @description Sempre about:blank, porque o status HTTP já identifica o tipo do erro.
+             * @enum {string}
+             */
+            type: ErroType;
+            /** @description Nome padrão do status HTTP. */
+            title: string;
+            status: number;
+            /** @description Mensagem legível, que o web mostra. Nunca leva conteúdo da pessoa (RNF07). */
+            detail: string;
+        };
         Saude: {
             /** @enum {string} */
             status: SaudeStatus;
         };
     };
-    responses: never;
+    responses: {
+        /** @description Todo erro da api, no formato Problem Details (RFC 9457, RNF26). */
+        Erro: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Erro"];
+            };
+        };
+    };
     parameters: never;
     requestBodies: never;
     headers: never;
@@ -56,8 +78,12 @@ export interface operations {
                     "application/json": components["schemas"]["Saude"];
                 };
             };
+            default: components["responses"]["Erro"];
         };
     };
+}
+export enum ErroType {
+    about_blank = "about:blank"
 }
 export enum SaudeStatus {
     ok = "ok"

@@ -14,6 +14,21 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for ErroType.
+const (
+	ErroTypeAboutBlank ErroType = "about:blank"
+)
+
+// Valid indicates whether the value is a known member of the ErroType enum.
+func (e ErroType) Valid() bool {
+	switch e {
+	case ErroTypeAboutBlank:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SaudeStatus.
 const (
 	SaudeStatusOk SaudeStatus = "ok"
@@ -28,6 +43,22 @@ func (e SaudeStatus) Valid() bool {
 		return false
 	}
 }
+
+// Erro defines model for Erro.
+type Erro struct {
+	// Detail Mensagem legível, que o web mostra. Nunca leva conteúdo da pessoa (RNF07).
+	Detail string `json:"detail"`
+	Status int    `json:"status"`
+
+	// Title Nome padrão do status HTTP.
+	Title string `json:"title"`
+
+	// Type Sempre about:blank, porque o status HTTP já identifica o tipo do erro.
+	Type ErroType `json:"type"`
+}
+
+// ErroType Sempre about:blank, porque o status HTTP já identifica o tipo do erro.
+type ErroType string
 
 // Saude defines model for Saude.
 type Saude struct {
@@ -192,6 +223,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	return m
 }
 
+type ErroApplicationProblemPlusJSONResponse Erro
+
 type ConsultarSaudeRequestObject struct {
 }
 
@@ -209,6 +242,23 @@ func (response ConsultarSaude200JSONResponse) VisitConsultarSaudeResponse(w http
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConsultarSaudedefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ConsultarSaudedefaultApplicationProblemPlusJSONResponse) VisitConsultarSaudeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
 	_, err := buf.WriteTo(w)
 	return err
 }
