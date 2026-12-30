@@ -5,3 +5,15 @@ toda frase tem origem comprovada.
 
 Em construção: a [milestone 0](https://github.com/EduardoBllc/vagueiro/milestones) monta a fundação do
 projeto. O que ele faz e como se comporta está nas [definições](docs/definicoes/).
+
+## Desenvolvimento
+
+A api precisa do [Go](https://go.dev/doc/install) 1.21 ou mais novo, que baixa sozinho a versão
+mínima declarada em [api/go.mod](api/go.mod) quando a instalada é mais antiga:
+
+```sh
+cd api
+go run ./cmd/vagueiro
+```
+
+Ela responde em <http://127.0.0.1:7070/api/health>.
