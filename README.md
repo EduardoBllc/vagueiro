@@ -37,3 +37,12 @@ pnpm install && pnpm start
 ```
 
 A página abre em <http://localhost:4200>.
+
+Verificações do web, com regras de acessibilidade nos templates:
+
+```sh
+cd web
+pnpm typecheck && pnpm lint && pnpm format:check
+```
+
+`pnpm format` corrige a formatação.
