@@ -7,14 +7,16 @@ paths:
   /api/health:
     get:
       operationId: consultarSaude
-      summary: Diz se a api está no ar.
+      summary: Diz se a api e o banco estão no ar.
       responses:
         "200":
-          description: A api está no ar.
+          description: A api e o banco estão no ar.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Saude"
+        "503":
+          $ref: "#/components/responses/Erro"
         default:
           $ref: "#/components/responses/Erro"
 components:

@@ -11,7 +11,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Diz se a api está no ar. */
+        /** Diz se a api e o banco estão no ar. */
         get: operations["consultarSaude"];
         put?: never;
         post?: never;
@@ -69,7 +69,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description A api está no ar. */
+            /** @description A api e o banco estão no ar. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -78,6 +78,7 @@ export interface operations {
                     "application/json": components["schemas"]["Saude"];
                 };
             };
+            503: components["responses"]["Erro"];
             default: components["responses"]["Erro"];
         };
     };

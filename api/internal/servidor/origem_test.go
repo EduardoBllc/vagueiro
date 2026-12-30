@@ -16,7 +16,7 @@ func pedirSaude(t *testing.T, host string, origens []string) *httptest.ResponseR
 	requisicao := httptest.NewRequestWithContext(t.Context(), http.MethodGet, rotaSaude, nil)
 	requisicao.Host = host
 	requisicao.Header["Origin"] = origens
-	servidor.Novo(slog.New(slog.DiscardHandler), fstest.MapFS{}).ServeHTTP(resposta, requisicao)
+	servidor.Novo(slog.New(slog.DiscardHandler), abrirBanco(t, t.TempDir()), fstest.MapFS{}).ServeHTTP(resposta, requisicao)
 	return resposta
 }
 

@@ -6,18 +6,36 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"testing/fstest"
 
+	"github.com/EduardoBllc/vagueiro/api/internal/banco"
 	"github.com/EduardoBllc/vagueiro/api/internal/servidor"
 )
 
+func abrirBanco(t *testing.T, pasta string) *banco.Banco {
+	t.Helper()
+	dados, err := banco.Abrir(t.Context(), pasta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		if err := dados.Fechar(); err != nil {
+			t.Error(err)
+		}
+	})
+	return dados
+}
+
+// RF19
 func TestSaudeRespondeOk(t *testing.T) {
 	resposta := httptest.NewRecorder()
 	requisicao := httptest.NewRequestWithContext(t.Context(), http.MethodGet, enderecoDoApp+rotaSaude, nil)
 
-	servidor.Novo(slog.New(slog.DiscardHandler), fstest.MapFS{}).ServeHTTP(resposta, requisicao)
+	servidor.Novo(slog.New(slog.DiscardHandler), abrirBanco(t, t.TempDir()), fstest.MapFS{}).ServeHTTP(resposta, requisicao)
 
 	if resposta.Code != http.StatusOK {
 		t.Fatalf("status = %d, esperado %d", resposta.Code, http.StatusOK)
@@ -30,6 +48,30 @@ func TestSaudeRespondeOk(t *testing.T) {
 	}
 	if corpo.Status != "ok" {
 		t.Errorf("status no corpo = %q, esperado %q", corpo.Status, "ok")
+	}
+}
+
+// RF19, RNF26
+func TestSaudeResponde503ComOBancoForaDoAr(t *testing.T) {
+	pasta := filepath.Join(t.TempDir(), "dados")
+	if err := os.Mkdir(pasta, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	var log bytes.Buffer
+	app := servidor.Novo(slog.New(slog.NewTextHandler(&log, nil)), abrirBanco(t, pasta), fstest.MapFS{})
+	if err := os.Rename(pasta, pasta+"-movida"); err != nil {
+		t.Fatal(err)
+	}
+	resposta := httptest.NewRecorder()
+
+	app.ServeHTTP(resposta, httptest.NewRequestWithContext(t.Context(), http.MethodGet, enderecoDoApp+rotaSaude, nil))
+
+	conferirErro(t, resposta, http.StatusServiceUnavailable)
+	if corpo := resposta.Body.String(); !strings.Contains(corpo, "banco de dados") || strings.Contains(corpo, pasta) {
+		t.Errorf("corpo = %s, esperado que cite o banco sem mostrar o caminho", corpo)
+	}
+	if !strings.Contains(log.String(), "level=ERROR") || !strings.Contains(log.String(), pasta) {
+		t.Errorf("log = %q, sem a causa", log.String())
 	}
 }
 
@@ -49,7 +91,7 @@ func TestCadaRequisicaoGeraUmaLinhaDeLog(t *testing.T) {
 			var saida bytes.Buffer
 			requisicao := httptest.NewRequestWithContext(t.Context(), caso.metodo, enderecoDoApp+caso.caminho+"?q=privado", nil)
 
-			servidor.Novo(slog.New(slog.NewTextHandler(&saida, nil)), fstest.MapFS{}).ServeHTTP(httptest.NewRecorder(), requisicao)
+			servidor.Novo(slog.New(slog.NewTextHandler(&saida, nil)), abrirBanco(t, t.TempDir()), fstest.MapFS{}).ServeHTTP(httptest.NewRecorder(), requisicao)
 
 			linha := saida.String()
 			if strings.Count(linha, "\n") != 1 {

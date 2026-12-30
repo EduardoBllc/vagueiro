@@ -98,7 +98,7 @@ func TestErroDeRotaSegueOFormatoDaApi(t *testing.T) {
 			resposta := httptest.NewRecorder()
 			requisicao := httptest.NewRequestWithContext(t.Context(), caso.metodo, enderecoDoApp+caso.caminho, nil)
 
-			servidor.Novo(slog.New(slog.DiscardHandler), fstest.MapFS{}).ServeHTTP(resposta, requisicao)
+			servidor.Novo(slog.New(slog.DiscardHandler), abrirBanco(t, t.TempDir()), fstest.MapFS{}).ServeHTTP(resposta, requisicao)
 
 			conferirErro(t, resposta, caso.status)
 			if allow := resposta.Header().Get("Allow"); allow != caso.allow {

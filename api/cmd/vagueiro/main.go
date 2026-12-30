@@ -62,7 +62,7 @@ func rodar() (err error) {
 	endereco := net.JoinHostPort(maquinaLocal, strconv.Itoa(int(cfg.Porta)))
 	app := &http.Server{
 		Addr:              endereco,
-		Handler:           servidor.Novo(registro, arquivos),
+		Handler:           servidor.Novo(registro, dados, arquivos),
 		ReadHeaderTimeout: limiteDosCabecalhos,
 		ErrorLog:          slog.NewLogLogger(saida, slog.LevelError),
 	}
