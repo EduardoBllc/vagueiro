@@ -18,6 +18,16 @@ go run ./cmd/vagueiro
 
 Ela responde em <http://127.0.0.1:7070/api/health>.
 
+Verificações da api, com o [golangci-lint](https://golangci-lint.run) na versão fixada em
+[api/ferramentas/](api/ferramentas/). A primeira execução demora mais, porque o compila:
+
+```sh
+cd api
+go tool -modfile=ferramentas/golangci-lint.mod golangci-lint run
+```
+
+Trocar `run` por `fmt` corrige a formatação.
+
 O web precisa do [pnpm](https://pnpm.io/installation), que baixa sozinho as versões dele mesmo e do
 Node fixadas em [web/package.json](web/package.json):
 

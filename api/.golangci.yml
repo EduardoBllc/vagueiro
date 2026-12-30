@@ -1,0 +1,142 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    # Erros
+    - errcheck
+    - errchkjson
+    - errname
+    - errorlint
+    - nilerr
+    - nilnesserr
+    - nilnil
+    - wrapcheck
+    # Defeitos
+    - bodyclose
+    - contextcheck
+    - durationcheck
+    - fatcontext
+    - forcetypeassert
+    - gosec
+    - govet
+    - ineffassign
+    - makezero
+    - musttag
+    - noctx
+    - reassign
+    - rowserrcheck
+    - sqlclosecheck
+    - staticcheck
+    - unparam
+    - unused
+    - wastedassign
+    # Conjuntos fechados e valores soltos
+    - exhaustive
+    - goconst
+    - mnd
+    # Clareza
+    - gochecknoglobals
+    - gochecknoinits
+    - gocognit
+    - gocritic
+    - modernize
+    - nakedret
+    - nestif
+    - perfsprint
+    - predeclared
+    - revive
+    - unconvert
+    - usestdlibvars
+    # Logs
+    - sloglint
+    # Testes
+    - testpackage
+    - thelper
+    - tparallel
+    - usetesting
+    # Exceções
+    - nolintlint
+  settings:
+    errcheck:
+      check-type-assertions: true
+    gocritic:
+      enable-all: true
+    govet:
+      enable-all: true
+      disable:
+        # Ordena campos de struct por tamanho em memória, à custa da leitura.
+        - fieldalignment
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      rules:
+        - name: atomic
+        - name: blank-imports
+        - name: bool-literal-in-expr
+        - name: call-to-gc
+        - name: confusing-naming
+        - name: confusing-results
+        - name: constant-logical-expr
+        - name: context-as-argument
+        - name: context-keys-type
+        - name: datarace
+        - name: deep-exit
+        - name: defer
+        - name: dot-imports
+        - name: duplicated-imports
+        - name: early-return
+        - name: empty-block
+        - name: empty-lines
+        - name: error-naming
+        - name: error-return
+        - name: error-strings
+        - name: errorf
+        - name: exported
+        - name: flag-parameter
+        - name: identical-branches
+        - name: import-shadowing
+        - name: increment-decrement
+        - name: indent-error-flow
+        - name: modifies-parameter
+        - name: modifies-value-receiver
+        - name: optimize-operands-order
+        - name: package-comments
+        - name: range
+        - name: range-val-address
+        - name: range-val-in-closure
+        - name: receiver-naming
+        - name: redefines-builtin-id
+        - name: string-of-int
+        - name: struct-tag
+        - name: superfluous-else
+        - name: time-equal
+        - name: time-naming
+        - name: unconditional-recursion
+        - name: unexported-naming
+        - name: unexported-return
+        - name: unnecessary-stmt
+        - name: unreachable-code
+        - name: unused-parameter
+        - name: unused-receiver
+        - name: use-any
+        - name: useless-break
+        - name: var-declaration
+        - name: var-naming
+        - name: waitgroup-by-value
+    staticcheck:
+      checks: ["all"]
+
+formatters:
+  enable:
+    - gofumpt
+  settings:
+    gofumpt:
+      extra:
+        group-params: true
+        clothe-returns: true
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
