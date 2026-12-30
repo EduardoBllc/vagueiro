@@ -60,3 +60,21 @@ ficam em [api/internal/banco/migracoes/](api/internal/banco/migracoes/), e as co
 [openapi.yaml](openapi.yaml).
 
 Depois de mudar um `.sql` ou o contrato, rode `just gerar` e versione o resultado.
+
+## Backup
+
+Rode na pasta em que o app roda, para ele achar a configuração. O backup pode ser feito com o app no ar,
+e o arquivo não pode existir. Guarde-o fora da pasta de dados, de preferência em outro disco:
+
+```sh
+vagueiro backup /caminho/vagueiro-backup.db
+```
+
+Para restaurar, pare o app antes. O banco que estava em uso fica guardado na pasta de dados, com
+`.anterior-` e a data no nome:
+
+```sh
+vagueiro restaurar /caminho/vagueiro-backup.db
+```
+
+Em desenvolvimento, o executável é o `api/bin/vagueiro`, gerado pelo `just compilar`.
