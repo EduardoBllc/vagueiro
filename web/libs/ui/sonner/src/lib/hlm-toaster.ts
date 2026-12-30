@@ -2,8 +2,11 @@ import type { BooleanInput, NumberInput } from '@angular/cdk/coercion';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  afterRenderEffect,
   booleanAttribute,
   computed,
+  inject,
   input,
   numberAttribute,
 } from '@angular/core';
@@ -139,4 +142,16 @@ export class HlmToaster {
     '--normal-border': 'var(--border)',
     '--border-radius': 'var(--radius)',
   };
+
+  private readonly _element = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  constructor() {
+    // O brn-sonner-toaster fixa o rótulo da região em inglês e o reescreve quando o atalho muda.
+    afterRenderEffect(() => {
+      this.hotKey();
+      const region = this._element.nativeElement.querySelector('section[aria-label]');
+      const label = region?.getAttribute('aria-label') ?? '';
+      region?.setAttribute('aria-label', label.replace('Notifications', 'Avisos'));
+    });
+  }
 }
