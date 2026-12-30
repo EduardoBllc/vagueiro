@@ -53,6 +53,7 @@ func conteudoValido(pasta string) string {
 		config.ChaveNivelLog + "=WARN\n"
 }
 
+// RNF06, RNF24
 func TestAmbienteVenceOArquivo(t *testing.T) {
 	semAmbiente(t)
 	pasta := filepath.Join(t.TempDir(), "dados")
@@ -77,6 +78,7 @@ func TestAmbienteVenceOArquivo(t *testing.T) {
 	}
 }
 
+// RNF24
 func TestSemArquivoUsaSoOAmbiente(t *testing.T) {
 	semAmbiente(t)
 	t.Setenv(config.ChavePorta, "7071")
@@ -88,6 +90,7 @@ func TestSemArquivoUsaSoOAmbiente(t *testing.T) {
 	}
 }
 
+// RNF24
 func TestValorInvalidoCitaAChave(t *testing.T) {
 	semAmbiente(t)
 	casos := map[string]struct{ chave, valor string }{
@@ -113,6 +116,7 @@ func TestValorInvalidoCitaAChave(t *testing.T) {
 	}
 }
 
+// RNF06
 func TestRecusaArquivoAcessivelAOutros(t *testing.T) {
 	semAmbiente(t)
 	arquivo := escrever(t, conteudoValido(filepath.Join(t.TempDir(), "dados")))
@@ -122,6 +126,7 @@ func TestRecusaArquivoAcessivelAOutros(t *testing.T) {
 	}
 }
 
+// RNF06
 func TestRecusaPastaAcessivelAOutros(t *testing.T) {
 	semAmbiente(t)
 	pasta := t.TempDir()
@@ -131,6 +136,7 @@ func TestRecusaPastaAcessivelAOutros(t *testing.T) {
 	}
 }
 
+// RNF07
 func TestErroDeFormatoNaoMostraOConteudo(t *testing.T) {
 	semAmbiente(t)
 	const segredo = "senha-secreta"
