@@ -1,0 +1,16 @@
+version: "2"
+sql:
+  - engine: sqlite
+    schema: migracoes
+    queries: consultas
+    gen:
+      go:
+        package: consultas
+        out: consultas
+        output_db_file_name: db.gen.go
+        output_models_file_name: models.gen.go
+        output_files_suffix: .gen.go
+        overrides:
+          - column: busca.situacao
+            go_type:
+              type: SituacaoBusca
