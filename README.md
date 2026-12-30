@@ -8,6 +8,14 @@ projeto. O que ele faz e como se comporta está nas [definições](docs/definico
 
 ## Desenvolvimento
 
+Os hooks do git conferem os arquivos staged, a mensagem do commit e o nome da branch. Precisam do
+[lefthook](https://lefthook.dev/installation/) e do
+[gitleaks](https://github.com/gitleaks/gitleaks#installing), e são ativados uma vez por clone:
+
+```sh
+lefthook install
+```
+
 A api precisa do [Go](https://go.dev/doc/install) 1.21 ou mais novo, que baixa sozinho a versão
 mínima declarada em [api/go.mod](api/go.mod) quando a instalada é mais antiga:
 
