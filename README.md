@@ -27,7 +27,7 @@ just preparar
 just rodar
 ```
 
-A página abre em <http://localhost:4200>, e a api responde em <http://127.0.0.1:7070/api/health>.
+A página abre em <http://localhost:4200>, que repassa `/api` para a api. Ela responde em <http://127.0.0.1:7070/api/health>.
 
 Antes do PR, rode o portão local. A primeira execução demora mais, porque compila o
 [golangci-lint](https://golangci-lint.run) na versão fixada em [api/ferramentas/](api/ferramentas/):
