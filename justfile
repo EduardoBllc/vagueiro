@@ -26,7 +26,7 @@ verificar: verificar-api verificar-web testar-e2e
 
 # Portão só da api.
 verificar-api: && testar-api
-    cd api && go tool -modfile=ferramentas/golangci-lint.mod golangci-lint run
+    cd api && go tool -modfile=ferramentas/golangci-lint/go.mod golangci-lint run
 
 # Portão só do web.
 verificar-web: && testar-web
@@ -56,7 +56,7 @@ definicoes-sem-teste:
 
 # Corrige a formatação.
 formatar:
-    cd api && go tool -modfile=ferramentas/golangci-lint.mod golangci-lint fmt
+    cd api && go tool -modfile=ferramentas/golangci-lint/go.mod golangci-lint fmt
     cd web && pnpm format
 
 # Gera os tipos do openapi.yaml, na api e no web, e as consultas do sqlc.

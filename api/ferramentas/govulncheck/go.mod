@@ -1,4 +1,4 @@
-module github.com/EduardoBllc/vagueiro/api
+module github.com/EduardoBllc/vagueiro/api/ferramentas/govulncheck
 
 go 1.27.5
 

@@ -23,10 +23,10 @@ pre-commit:
         piped: true
         jobs:
           - name: formatação
-            run: go tool -modfile=ferramentas/golangci-lint.mod golangci-lint fmt --diff {staged_files}
+            run: go tool -modfile=ferramentas/golangci-lint/go.mod golangci-lint fmt --diff {staged_files}
           # O golangci-lint só aceita arquivos de um mesmo pacote; por diretório, aceita vários.
           - name: lint
-            run: go tool -modfile=ferramentas/golangci-lint.mod golangci-lint run $(dirname {staged_files} | sort -u)
+            run: go tool -modfile=ferramentas/golangci-lint/go.mod golangci-lint run $(dirname {staged_files} | sort -u)
     - name: web
       root: web/
       group:
