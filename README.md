@@ -21,10 +21,14 @@ mínima declarada em [api/go.mod](api/go.mod) quando a instalada é mais antiga:
 
 ```sh
 cd api
+install -m 600 .env.exemplo .env
 go run ./cmd/vagueiro
 ```
 
-Ela responde em <http://127.0.0.1:7070/api/health>.
+A configuração está descrita em [api/.env.exemplo](api/.env.exemplo). O app lê o `.env` da pasta em
+que roda, e a variável de ambiente de mesmo nome vence o arquivo.
+
+A api responde em <http://127.0.0.1:7070/api/health>.
 
 Verificações da api, com o [golangci-lint](https://golangci-lint.run) na versão fixada em
 [api/ferramentas/](api/ferramentas/). A primeira execução demora mais, porque o compila:
