@@ -13,8 +13,9 @@ import (
 
 const (
 	detalheRequisicaoInvalida = "A requisição não está no formato esperado."
-	detalheRotaInexistente    = "Este endereço não existe na api."
+	detalheRotaInexistente    = "Este endereço não existe."
 	detalheMetodoNaoAceito    = "Este endereço não aceita esta operação."
+	detalheOrigemRecusada     = "O vagueiro só atende a própria página, em http://127.0.0.1 ou http://localhost."
 	detalheInesperado         = "Ocorreu um erro inesperado. Os detalhes estão no log do vagueiro."
 )
 

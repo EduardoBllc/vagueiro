@@ -10,12 +10,18 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"github.com/EduardoBllc/vagueiro/api/internal/contrato"
 	"github.com/EduardoBllc/vagueiro/api/internal/servidor"
 )
 
-const rotaSaude = "/api/health"
+const (
+	hostDoApp       = "127.0.0.1:7070"
+	enderecoDoApp   = "http://" + hostDoApp
+	rotaSaude       = "/api/health"
+	rotaInexistente = "/api/nada"
+)
 
 type apiQueFalha struct {
 	falhar func() error
@@ -55,7 +61,7 @@ func TestErroInesperadoResponde500ComStackTraceSoNoLog(t *testing.T) {
 		t.Run(nome, func(t *testing.T) {
 			var log bytes.Buffer
 			resposta := httptest.NewRecorder()
-			requisicao := httptest.NewRequestWithContext(t.Context(), http.MethodGet, rotaSaude, nil)
+			requisicao := httptest.NewRequestWithContext(t.Context(), http.MethodGet, enderecoDoApp+rotaSaude, nil)
 
 			servidor.NovoCom(slog.New(slog.NewTextHandler(&log, nil)), apiQueFalha{falhar}).ServeHTTP(resposta, requisicao)
 
@@ -81,7 +87,8 @@ func TestErroDeRotaSegueOFormatoDaApi(t *testing.T) {
 		status  int
 		allow   string
 	}{
-		"rota inexistente": {http.MethodGet, "/api/nada", http.StatusNotFound, ""},
+		"rota inexistente":                       {http.MethodGet, rotaInexistente, http.StatusNotFound, ""},
+		"rota inexistente com método de escrita": {http.MethodPost, rotaInexistente, http.StatusNotFound, ""},
 		"método não aceito": {
 			http.MethodPost, rotaSaude, http.StatusMethodNotAllowed, "GET, HEAD",
 		},
@@ -89,9 +96,9 @@ func TestErroDeRotaSegueOFormatoDaApi(t *testing.T) {
 	for nome, caso := range casos {
 		t.Run(nome, func(t *testing.T) {
 			resposta := httptest.NewRecorder()
-			requisicao := httptest.NewRequestWithContext(t.Context(), caso.metodo, caso.caminho, nil)
+			requisicao := httptest.NewRequestWithContext(t.Context(), caso.metodo, enderecoDoApp+caso.caminho, nil)
 
-			servidor.Novo(slog.New(slog.DiscardHandler)).ServeHTTP(resposta, requisicao)
+			servidor.Novo(slog.New(slog.DiscardHandler), fstest.MapFS{}).ServeHTTP(resposta, requisicao)
 
 			conferirErro(t, resposta, caso.status)
 			if allow := resposta.Header().Get("Allow"); allow != caso.allow {

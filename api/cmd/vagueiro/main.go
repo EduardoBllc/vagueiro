@@ -17,6 +17,7 @@ import (
 	"github.com/EduardoBllc/vagueiro/api/internal/banco"
 	"github.com/EduardoBllc/vagueiro/api/internal/config"
 	"github.com/EduardoBllc/vagueiro/api/internal/servidor"
+	"github.com/EduardoBllc/vagueiro/api/internal/web"
 )
 
 const (
@@ -51,12 +52,17 @@ func rodar() (err error) {
 	}
 	defer func() { err = errors.Join(err, dados.Fechar()) }()
 
+	arquivos, err := web.Arquivos()
+	if err != nil {
+		return fmt.Errorf("preparar o web: %w", err)
+	}
+
 	saida := slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{Level: cfg.NivelLog})
 	registro := slog.New(saida)
 	endereco := net.JoinHostPort(maquinaLocal, strconv.Itoa(int(cfg.Porta)))
 	app := &http.Server{
 		Addr:              endereco,
-		Handler:           servidor.Novo(registro),
+		Handler:           servidor.Novo(registro, arquivos),
 		ReadHeaderTimeout: limiteDosCabecalhos,
 		ErrorLog:          slog.NewLogLogger(saida, slog.LevelError),
 	}

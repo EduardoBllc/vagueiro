@@ -3,3 +3,6 @@
 .env
 api/.dados/
 api/bin/
+# O go:embed exige a pasta, mesmo sem o web compilado.
+api/internal/web/dist/*
+!api/internal/web/dist/.gitkeep

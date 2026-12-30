@@ -1,8 +1,9 @@
-// Package servidor monta as rotas HTTP da api.
+// Package servidor monta as rotas HTTP da api e do web.
 package servidor
 
 import (
 	"context"
+	"io/fs"
 	"log/slog"
 	"net/http"
 
@@ -11,12 +12,12 @@ import (
 
 type api struct{}
 
-// Novo devolve o handler com todas as rotas da api, que grava cada requisição em registro.
-func Novo(registro *slog.Logger) http.Handler {
-	return montar(registro, api{})
+// Novo devolve o handler com as rotas da api e os arquivos do web, que grava cada requisição em registro.
+func Novo(registro *slog.Logger, web fs.FS) http.Handler {
+	return montar(registro, web, api{})
 }
 
-func montar(registro *slog.Logger, implementacao contrato.StrictServerInterface) http.Handler {
+func montar(registro *slog.Logger, web fs.FS, implementacao contrato.StrictServerInterface) http.Handler {
 	e := erros{registro}
 	rotas := http.NewServeMux()
 	contrato.HandlerWithOptions(
@@ -26,7 +27,8 @@ func montar(registro *slog.Logger, implementacao contrato.StrictServerInterface)
 		}),
 		contrato.StdHTTPServerOptions{BaseRouter: rotas, ErrorHandlerFunc: e.requisicaoInvalida},
 	)
-	return comRegistro(registro, comRecuperacao(e, comErroDeRota(e, rotas)))
+	app := separar(comErroDeRota(e, rotas), novoSite(e, web))
+	return comRegistro(registro, comRecuperacao(e, comOrigemLocal(e, app)))
 }
 
 func (api) ConsultarSaude(

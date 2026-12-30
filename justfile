@@ -55,7 +55,9 @@ gerar:
     cd api && go generate ./...
     cd web && pnpm gerar
 
-# Compila a api em api/bin/vagueiro e o web em web/dist.
+# Compila o executável único, com o web embutido, em api/bin/vagueiro.
 compilar:
-    cd api && go build -o bin/vagueiro ./cmd/vagueiro
     cd web && pnpm build
+    find api/internal/web/dist -mindepth 1 ! -name .gitkeep -delete
+    cp -r web/dist/web/browser/. api/internal/web/dist/
+    cd api && go build -o bin/vagueiro ./cmd/vagueiro
