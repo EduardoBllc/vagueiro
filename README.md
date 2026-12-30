@@ -9,8 +9,8 @@ projeto. O que ele faz e como se comporta está nas [definições](docs/definico
 ## Desenvolvimento
 
 Os hooks do git conferem os arquivos staged, a mensagem do commit e o nome da branch. Precisam do
-[lefthook](https://lefthook.dev/installation/) e do
-[gitleaks](https://github.com/gitleaks/gitleaks#installing), e são ativados uma vez por clone:
+[lefthook](https://lefthook.dev/installation/), do
+[gitleaks](https://github.com/gitleaks/gitleaks#installing) e do Python 3, e são ativados uma vez por clone:
 
 ```sh
 lefthook install
