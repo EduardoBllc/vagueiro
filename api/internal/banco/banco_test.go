@@ -56,6 +56,7 @@ func listar(t *testing.T, aberto *banco.Banco) []consultas.Busca {
 	return buscas
 }
 
+// RNF21
 func TestDadosContinuamAoReabrir(t *testing.T) {
 	// O nome da pasta tem caracteres que precisam de escape no endereço do banco.
 	pasta := filepath.Join(t.TempDir(), "dados?100%#")
@@ -100,6 +101,7 @@ func TestErroNaTransacaoDesfazAEscrita(t *testing.T) {
 	}
 }
 
+// RNF22
 func TestDataEHoraSaoGravadasEmUTC(t *testing.T) {
 	aberto := abrir(t, t.TempDir())
 	brasilia := time.FixedZone("Brasília", -3*60*60)
@@ -121,6 +123,7 @@ func TestDataEHoraSaoGravadasEmUTC(t *testing.T) {
 	}
 }
 
+// RNF07
 func TestErroDoBancoNaoMostraOsParametros(t *testing.T) {
 	aberto := abrir(t, t.TempDir())
 	const privado = "conteudo-privado"

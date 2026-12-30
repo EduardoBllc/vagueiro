@@ -33,6 +33,7 @@ func TestSaudeRespondeOk(t *testing.T) {
 	}
 }
 
+// RNF07, RNF25
 func TestCadaRequisicaoGeraUmaLinhaDeLog(t *testing.T) {
 	casos := map[string]struct {
 		metodo  string

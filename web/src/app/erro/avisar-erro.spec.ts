@@ -12,7 +12,7 @@ import { avisarErro } from './avisar-erro';
 
 const ROTA = '/api/health';
 
-describe('aviso de erro (RNF26)', () => {
+describe('aviso de erro', () => {
   let tela: ComponentFixture<App>;
 
   beforeEach(() => {
@@ -29,6 +29,7 @@ describe('aviso de erro (RNF26)', () => {
     expect(erroRecebido).toHaveBeenCalledOnce();
   }
 
+  // RNF26
   it('mostra a mensagem que a api respondeu', async () => {
     const erro: components['schemas']['Erro'] = {
       type: ErroType.about_blank,
@@ -46,6 +47,7 @@ describe('aviso de erro (RNF26)', () => {
     });
   });
 
+  // RNF26
   it('avisa quando a api não responde', async () => {
     falhar((api) => {
       api.expectOne(ROTA).error(new ProgressEvent('error'));

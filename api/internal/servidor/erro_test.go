@@ -50,7 +50,7 @@ func conferirErro(t *testing.T, resposta *httptest.ResponseRecorder, status int)
 	}
 }
 
-// RNF26 e RNF07.
+// RNF07, RNF26
 func TestErroInesperadoResponde500ComStackTraceSoNoLog(t *testing.T) {
 	const causa = "causa interna"
 	casos := map[string]func() error{
@@ -79,7 +79,7 @@ func TestErroInesperadoResponde500ComStackTraceSoNoLog(t *testing.T) {
 	}
 }
 
-// RNF26.
+// RNF26
 func TestErroDeRotaSegueOFormatoDaApi(t *testing.T) {
 	casos := map[string]struct {
 		metodo  string
