@@ -1,12 +1,13 @@
 _listar:
     @just --list --unsorted
 
-# Prepara o clone: hooks do git, configuração de desenvolvimento e dependências.
+# Prepara o clone: hooks do git, configuração de desenvolvimento, dependências e navegador do E2E.
 preparar:
     lefthook install
     test -e api/.env || install -m 600 api/.env.exemplo api/.env
     cd api && go mod download
     cd web && pnpm install --frozen-lockfile
+    cd web && pnpm exec playwright install --only-shell chromium
 
 # Sobe a api e o web em desenvolvimento.
 [parallel]
@@ -21,7 +22,7 @@ rodar-web:
     cd web && pnpm start
 
 # Portão local: lint, formatação, tipos, versões exatas e testes. Rode antes do PR.
-verificar: verificar-api verificar-web
+verificar: verificar-api verificar-web testar-e2e
 
 # Portão só da api.
 verificar-api: && testar-api
@@ -35,7 +36,7 @@ verificar-web: && testar-web
     cd web && pnpm format:check
 
 # Roda os testes.
-testar: testar-api testar-web
+testar: testar-api testar-web testar-e2e
 
 # Testes só da api.
 testar-api:
@@ -44,6 +45,10 @@ testar-api:
 # Testes só do web.
 testar-web:
     cd web && pnpm test --watch=false
+
+# Testes de ponta a ponta, no navegador, contra o executável compilado na hora.
+testar-e2e: compilar
+    cd web && pnpm e2e
 
 # Lista as definições que nenhum teste cita.
 definicoes-sem-teste:
