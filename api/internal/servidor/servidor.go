@@ -3,14 +3,15 @@ package servidor
 
 import (
 	"io"
+	"log/slog"
 	"net/http"
 )
 
-// Novo devolve o handler com todas as rotas da api.
-func Novo() http.Handler {
+// Novo devolve o handler com todas as rotas da api, que grava cada requisição em registro.
+func Novo(registro *slog.Logger) http.Handler {
 	rotas := http.NewServeMux()
 	rotas.HandleFunc("GET /api/health", saude)
-	return rotas
+	return comRegistro(registro, rotas)
 }
 
 func saude(w http.ResponseWriter, _ *http.Request) {
