@@ -1,6 +1,7 @@
 package servidor
 
 import (
+	"context"
 	"log/slog"
 	"net/http"
 	"strings"
@@ -13,14 +14,16 @@ func comRegistro(registro *slog.Logger, proximo http.Handler) http.Handler {
 		inicio := time.Now()
 		resposta := &respostaObservada{ResponseWriter: w}
 
+		// Com defer, a resposta abortada por panic também gera a linha.
+		defer func(ctx context.Context) {
+			registro.LogAttrs(ctx, slog.LevelInfo, "requisição",
+				slog.String("metodo", r.Method),
+				atributoRota(r),
+				slog.Int("status", resposta.statusFinal()),
+				slog.Duration("duracao", time.Since(inicio)),
+			)
+		}(r.Context())
 		proximo.ServeHTTP(resposta, r)
-
-		registro.LogAttrs(r.Context(), slog.LevelInfo, "requisição",
-			slog.String("metodo", r.Method),
-			atributoRota(r),
-			slog.Int("status", resposta.statusFinal()),
-			slog.Duration("duracao", time.Since(inicio)),
-		)
 	})
 }
 
