@@ -80,9 +80,14 @@ resolva-a (CONTRIBUTING, passo 8). Depois, acompanhe os checks e a Revisão IA c
 
 ## 6. Depois do merge
 
-1. Confirme que o conteúdo está na `main`: com rebase merge os SHAs mudam, então compare
-   conteúdo (`git fetch origin && git diff origin/main <branch>` vazio), não ancestralidade.
-2. Remova a worktree e a branch local. A remota o GitHub apaga no merge.
+1. Confirme que os commits estão na `main`: com rebase merge os SHAs mudam, então compare o conteúdo
+   de cada um, não a ancestralidade. Em `git fetch origin && git cherry origin/main <branch>`,
+   linha com `+` é commit que não está lá.
+2. Remova a worktree e a branch local da issue, sem pedir ao dono: a limpeza faz parte do trabalho.
+   Só pare se o passo 1 mostrar commit fora da `main` ou se houver arquivo não commitado. A
+   ferramenta nativa pode recusar a remoção porque a branch foi renomeada: saia da worktree por
+   ela, mantendo-a, e rode `git worktree remove <caminho>` e `git branch -D <branch>`. A remota o
+   GitHub apaga no merge.
 3. Se era a última sub-issue aberta de uma issue mãe, feche a mãe.
 
 ## Criar issue pela CLI
