@@ -25,6 +25,9 @@ Leia a issue, as definições que a mudança implementa, muda ou toca e o códig
 mudança alteraria uma definição, pare e proponha a mudança na definição primeiro
 ([regra](.agents/rules/definicoes.md)).
 
+Mudança no que é preciso para preparar, rodar ou instalar o projeto atualiza o
+[README](README.md) no mesmo PR.
+
 O limite é o escopo da issue. Melhoria vizinha vira issue nova, não entra no PR.
 
 Em trabalho maior, a spec e o plano ficam em comentários na issue, nunca em arquivo no repo.
