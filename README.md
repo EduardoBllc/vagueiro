@@ -3,34 +3,70 @@
 Reúne vagas de desenvolvimento, compara cada uma com a sua experiência e monta um currículo em que
 toda frase tem origem comprovada.
 
-Em construção: a [milestone 0](https://github.com/EduardoBllc/vagueiro/milestones) monta a fundação do
-projeto. O que ele faz e como se comporta está nas [definições](docs/definicoes/).
+Procurar vaga é abrir vários portais, reler anúncios parecidos e reescrever o currículo a cada
+candidatura. O vagueiro junta esse trabalho num app que roda no seu computador:
 
-## Desenvolvimento
+1. **Base**: você registra o que pode comprovar, como experiências, projetos e tecnologias, e o que o
+   currículo não pode dizer.
+2. **Vagas**: ele busca os anúncios, junta os repetidos e separa os que não servem, sempre com o motivo.
+3. **Análise**: a IA compara cada vaga com a base e mostra o que você atende e o que falta.
+4. **Currículo**: ele monta um PDF para a vaga e confere cada frase com a base. A que não tem origem não
+   entra.
+5. **Candidatura**: você se candidata, e ele acompanha as etapas. Ele nunca age em seu nome.
 
-Instale antes:
+As [definições](docs/definicoes/) descrevem o app completo. O que já existe e o que falta está nas
+[milestones](https://github.com/EduardoBllc/vagueiro/milestones?state=all).
 
+## Escolhas principais
+
+| Escolha | Por quê |
+| --- | --- |
+| Tudo roda na máquina da pessoa | currículo e histórico profissional são dados pessoais: ficam no computador, o app escuta só em `127.0.0.1`, e só saem os trechos que a IA analisa |
+| Um executável só, com o web embutido e SQLite em arquivo | um processo para rodar e um arquivo de banco para guardar, sem servidor de banco para manter |
+| Api em Go, com `net/http` e SQL escrito à mão | poucas dependências; o sqlc gera o código das consultas, conferidas com o esquema antes de o app rodar |
+| Web em Angular com Spartan UI | formulários, rotas e testes no próprio framework, e componentes acessíveis cujo código fica no repo |
+| Contrato OpenAPI escrito antes do código | os tipos dos dois lados saem dele, e uma mudança incompatível quebra a compilação |
+| IA pelo Claude Code instalado na máquina | usa a assinatura que a pessoa já tem, e um dublê entra no lugar dele nos testes |
+| Cada frase do currículo cita a origem | a IA pode inventar; a citação permite conferir, por código e por outra chamada de IA |
+
+As regras por trás delas estão nos [requisitos não funcionais](docs/definicoes/requisitos-nao-funcionais.md)
+e nas [regras de negócio](docs/definicoes/regras-de-negocio.md).
+
+## Do clone ao app rodando
+
+Os comandos são para um terminal no Linux. Instale antes:
+
+- [Git](https://git-scm.com/downloads);
 - [just](https://just.systems/man/en/packages.html) 1.42 ou mais novo, que roda os comandos do projeto;
 - [Go](https://go.dev/doc/install) 1.21 ou mais novo, que baixa sozinho a versão mínima declarada em
   [api/go.mod](api/go.mod) quando a instalada é mais antiga;
 - [pnpm](https://pnpm.io/installation), que baixa sozinho as versões dele mesmo e do Node fixadas em
   [web/package.json](web/package.json);
 - Python 3, para o portão local e os hooks do git;
-- [lefthook](https://lefthook.dev/installation/) e
+- [lefthook](https://lefthook.dev/install/) e
   [gitleaks](https://github.com/gitleaks/gitleaks#installing), para os hooks do git, que conferem os
   arquivos staged, a mensagem do commit e o nome da branch.
 
-Num clone novo, prepare o ambiente e suba a api e o web:
+Clone o repo, prepare o ambiente e suba a api e o web:
 
 ```sh
+git clone https://github.com/EduardoBllc/vagueiro.git
+cd vagueiro
 just preparar
 just rodar
 ```
 
-O `just preparar` também baixa o navegador dos testes de ponta a ponta, do
-[Playwright](https://playwright.dev/docs/browsers).
+O `just preparar` ativa os hooks do git, cria a configuração de desenvolvimento e baixa as dependências e o
+navegador dos testes de ponta a ponta, do [Playwright](https://playwright.dev/docs/browsers).
 
-A página abre em <http://localhost:4200>, que repassa `/api` para a api. Ela responde em <http://127.0.0.1:7070/api/health>.
+Abra <http://localhost:4200/status>: a página diz "Tudo no ar" quando a api e o banco respondem. Para
+parar, use `Ctrl+C`.
+
+## Desenvolvimento
+
+O caminho de uma mudança, da issue ao merge, está no [CONTRIBUTING.md](CONTRIBUTING.md). Em
+desenvolvimento, a página em <http://localhost:4200> recarrega a cada mudança e repassa `/api` para a api,
+em <http://127.0.0.1:7070>. Mudança na api pede parar e rodar de novo o `just rodar`.
 
 Antes do PR, rode o portão local. A primeira execução demora mais, porque compila o
 [golangci-lint](https://golangci-lint.run) na versão fixada em [api/ferramentas/](api/ferramentas/):
@@ -83,10 +119,11 @@ git push origin v0.1.0
 ## Instalação e atualização
 
 Só o dono do computador roda estes comandos, nunca um agente de IA. É preciso Linux com systemd, além do
-just, do Go e do pnpm listados em [Desenvolvimento](#desenvolvimento).
+just, do Go e do pnpm listados em [Do clone ao app rodando](#do-clone-ao-app-rodando).
 
-Escolha uma [versão](https://github.com/EduardoBllc/vagueiro/tags) e instale. Para atualizar, faça antes um
-[backup](#backup), porque a versão nova pode migrar o banco, e repita os comandos com a tag nova:
+Na pasta do clone, escolha uma [versão](https://github.com/EduardoBllc/vagueiro/tags) e instale. Para
+atualizar, faça antes um [backup](#backup), porque a versão nova pode migrar o banco, e repita os comandos
+com a tag nova:
 
 ```sh
 git fetch --tags
