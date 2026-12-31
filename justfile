@@ -2,12 +2,14 @@ _listar:
     @just --list --unsorted
 
 # Prepara o clone: hooks do git, configuração de desenvolvimento, dependências e navegador do E2E.
-preparar:
+preparar: _dependencias-web
     lefthook install
     test -e api/.env || install -m 600 api/.env.exemplo api/.env
     cd api && go mod download
-    cd web && pnpm install --frozen-lockfile
     cd web && pnpm exec playwright install --only-shell chromium
+
+_dependencias-web:
+    cd web && pnpm install --frozen-lockfile
 
 # Sobe a api e o web em desenvolvimento.
 [parallel]
@@ -70,3 +72,36 @@ compilar:
     find api/internal/web/dist -mindepth 1 ! -name .gitkeep -delete
     cp -r web/dist/web/browser/. api/internal/web/dist/
     cd api && go build -o bin/vagueiro ./cmd/vagueiro
+
+# Instala ou atualiza a produção com a versão do checkout e a põe no ar. Só o dono do computador roda.
+instalar: _dependencias-web compilar
+    #!/bin/sh
+    set -eu
+    pasta={{ quote(data_directory() / "vagueiro") }}
+    executavel={{ quote(executable_directory() / "vagueiro") }}
+    servico={{ quote(config_directory() / "systemd/user/vagueiro.service") }}
+
+    install -d -m 700 "$pasta"
+    if [ ! -e "$pasta/.env" ]; then
+        # Porta diferente da de desenvolvimento, para os dois rodarem juntos.
+        (umask 077 && sed -e 's/^VAGUEIRO_PORTA=.*/VAGUEIRO_PORTA=7080/' \
+            -e 's/^VAGUEIRO_PASTA_DADOS=.*/VAGUEIRO_PASTA_DADOS=./' api/.env.exemplo > "$pasta/.env")
+    fi
+    install -D -m 755 api/bin/vagueiro "$executavel"
+    install -d "$(dirname "$servico")"
+    cat > "$servico" <<FIM
+    [Unit]
+    Description=vagueiro
+
+    [Service]
+    WorkingDirectory=$pasta
+    ExecStart="$executavel"
+    Restart=on-failure
+
+    [Install]
+    WantedBy=default.target
+    FIM
+
+    systemctl --user daemon-reload
+    systemctl --user enable vagueiro
+    systemctl --user restart vagueiro
