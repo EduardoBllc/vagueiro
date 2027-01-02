@@ -66,14 +66,10 @@ func (a api) RemoverProjeto(
 func validarProjeto(dados *contrato.DadosDoProjeto) (consultas.EditarProjetoParams, error) {
 	var v validacao
 	inicio, fim := v.periodo(dados.Inicio, dados.Fim)
-	link := opcional(dados.Link)
-	if link != nil {
-		v.link("link", *link)
-	}
 	validos := consultas.EditarProjetoParams{
 		Nome:          v.obrigatorio("nome", dados.Nome),
 		Descricao:     v.obrigatorio("descrição", dados.Descricao),
-		Link:          link,
+		Link:          v.linkOpcional(dados.Link),
 		Inicio:        inicio,
 		Fim:           fim,
 		ExperienciaID: dados.ExperienciaId,

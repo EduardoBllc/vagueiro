@@ -78,10 +78,18 @@ func (v *validacao) link(campo, valor string) string {
 	return limpo
 }
 
+func (v *validacao) linkOpcional(valor *string) *string {
+	limpo := opcional(valor)
+	if limpo != nil {
+		v.link("link", *limpo)
+	}
+	return limpo
+}
+
 // periodo confere os meses informados e a ordem entre eles. Ausente é em aberto.
 func (v *validacao) periodo(inicio, fim *string) (inicioLimpo, fimLimpo *string) {
 	inicioLimpo, fimLimpo = opcional(inicio), opcional(fim)
-	inicioValido, fimValido := v.mes("início", inicioLimpo), v.mes("fim", fimLimpo)
+	inicioValido, fimValido := v.mes("O início", inicioLimpo), v.mes("O fim", fimLimpo)
 	// Ano e mês ordenam como texto.
 	if inicioValido && fimValido && *fimLimpo < *inicioLimpo {
 		v.falhar("O fim não pode ser antes do início.")
@@ -95,7 +103,7 @@ func (v *validacao) mes(campo string, valor *string) bool {
 		return false
 	}
 	if _, err := time.Parse(formatoDoMes, *valor); err != nil {
-		v.falhar("O " + campo + " precisa ter ano e mês, como em 2026-03.")
+		v.falhar(campo + " precisa ter ano e mês, como em 2026-03.")
 		return false
 	}
 	return true

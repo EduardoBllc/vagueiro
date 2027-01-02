@@ -252,6 +252,344 @@ paths:
           $ref: "#/components/responses/Erro"
         default:
           $ref: "#/components/responses/Erro"
+  /api/formacoes:
+    get:
+      operationId: listarFormacoes
+      summary: Lista as formações, inclusive as inativas.
+      responses:
+        "200":
+          description: As formações.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Formacao"
+        default:
+          $ref: "#/components/responses/Erro"
+    post:
+      operationId: criarFormacao
+      summary: Cria uma formação.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDaFormacao"
+      responses:
+        "201":
+          description: A formação criada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Formacao"
+        default:
+          $ref: "#/components/responses/Erro"
+  /api/formacoes/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    put:
+      operationId: editarFormacao
+      summary: Grava a formação inteira; com ativo, também inativa ou reativa.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDaFormacao"
+      responses:
+        "200":
+          description: A formação gravada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Formacao"
+        "404":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+    delete:
+      operationId: removerFormacao
+      summary: Remove a formação e as ressalvas dela (RN19).
+      responses:
+        "204":
+          description: A formação foi removida.
+        "404":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+  /api/cursos:
+    get:
+      operationId: listarCursos
+      summary: Lista os cursos, inclusive os inativos.
+      responses:
+        "200":
+          description: Os cursos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Curso"
+        default:
+          $ref: "#/components/responses/Erro"
+    post:
+      operationId: criarCurso
+      summary: Cria um curso.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDoCurso"
+      responses:
+        "201":
+          description: O curso criado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Curso"
+        default:
+          $ref: "#/components/responses/Erro"
+  /api/cursos/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    put:
+      operationId: editarCurso
+      summary: Grava o curso inteiro; com ativo, também inativa ou reativa.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDoCurso"
+      responses:
+        "200":
+          description: O curso gravado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Curso"
+        "404":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+    delete:
+      operationId: removerCurso
+      summary: Remove o curso e as ressalvas dele (RN19).
+      responses:
+        "204":
+          description: O curso foi removido.
+        "404":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+  /api/idiomas:
+    get:
+      operationId: listarIdiomas
+      summary: Lista os idiomas, inclusive os inativos.
+      responses:
+        "200":
+          description: Os idiomas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Idioma"
+        default:
+          $ref: "#/components/responses/Erro"
+    post:
+      operationId: criarIdioma
+      summary: Cria um idioma. O nome não pode repetir o de outro, e a repetição responde 409.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDoIdioma"
+      responses:
+        "201":
+          description: O idioma criado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Idioma"
+        "409":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+  /api/idiomas/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    put:
+      operationId: editarIdioma
+      summary: Grava o idioma inteiro; com ativo, também inativa ou reativa.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDoIdioma"
+      responses:
+        "200":
+          description: O idioma gravado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Idioma"
+        "404":
+          $ref: "#/components/responses/Erro"
+        "409":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+    delete:
+      operationId: removerIdioma
+      summary: Remove o idioma e as ressalvas dele (RN19).
+      responses:
+        "204":
+          description: O idioma foi removido.
+        "404":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+  /api/tecnologias:
+    get:
+      operationId: listarTecnologias
+      summary: Lista as tecnologias, inclusive as inativas.
+      responses:
+        "200":
+          description: As tecnologias.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tecnologia"
+        default:
+          $ref: "#/components/responses/Erro"
+    post:
+      operationId: criarTecnologia
+      summary: Cria uma tecnologia. O nome não pode repetir o de outro, e a repetição responde 409.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDaTecnologia"
+      responses:
+        "201":
+          description: A tecnologia criada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tecnologia"
+        "409":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+  /api/tecnologias/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    put:
+      operationId: editarTecnologia
+      summary: Grava a tecnologia inteira; com ativo, também inativa ou reativa.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDaTecnologia"
+      responses:
+        "200":
+          description: A tecnologia gravada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tecnologia"
+        "404":
+          $ref: "#/components/responses/Erro"
+        "409":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+    delete:
+      operationId: removerTecnologia
+      summary: Remove a tecnologia e as ressalvas dela (RN19).
+      responses:
+        "204":
+          description: A tecnologia foi removida.
+        "404":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+  /api/ressalvas:
+    get:
+      operationId: listarRessalvas
+      summary: Lista as ressalvas.
+      responses:
+        "200":
+          description: As ressalvas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Ressalva"
+        default:
+          $ref: "#/components/responses/Erro"
+    post:
+      operationId: criarRessalva
+      summary: Cria uma ressalva.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDaRessalva"
+      responses:
+        "201":
+          description: A ressalva criada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ressalva"
+        default:
+          $ref: "#/components/responses/Erro"
+  /api/ressalvas/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    put:
+      operationId: editarRessalva
+      summary: Grava a ressalva inteira.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DadosDaRessalva"
+      responses:
+        "200":
+          description: A ressalva gravada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ressalva"
+        "404":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
+    delete:
+      operationId: removerRessalva
+      summary: Remove a ressalva.
+      responses:
+        "204":
+          description: A ressalva foi removida.
+        "404":
+          $ref: "#/components/responses/Erro"
+        default:
+          $ref: "#/components/responses/Erro"
 components:
   parameters:
     Id:
@@ -411,6 +749,175 @@ components:
         - $ref: "#/components/schemas/DadosDaRealizacao"
         - type: object
           required: [id, ativo]
+          properties:
+            id:
+              type: integer
+              format: int64
+    SituacaoDaFormacao:
+      type: string
+      enum: [em_andamento, concluida, interrompida]
+    GrauDaFormacao:
+      type: string
+      enum: [tecnico, tecnologo, bacharelado, licenciatura, especializacao, mestrado, doutorado]
+    DadosDaFormacao:
+      type: object
+      required: [curso, instituicao, situacao, inicio]
+      properties:
+        curso:
+          type: string
+        instituicao:
+          type: string
+        situacao:
+          $ref: "#/components/schemas/SituacaoDaFormacao"
+        grau:
+          $ref: "#/components/schemas/GrauDaFormacao"
+        inicio:
+          $ref: "#/components/schemas/Mes"
+        fim:
+          allOf:
+            - $ref: "#/components/schemas/Mes"
+          description: Na formação em andamento, a previsão.
+        ativo:
+          type: boolean
+          description: A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+    Formacao:
+      allOf:
+        - $ref: "#/components/schemas/DadosDaFormacao"
+        - type: object
+          required: [id, ativo]
+          properties:
+            id:
+              type: integer
+              format: int64
+    DadosDoCurso:
+      type: object
+      required: [nome, emissor]
+      properties:
+        nome:
+          type: string
+        emissor:
+          type: string
+        data:
+          $ref: "#/components/schemas/Mes"
+        cargaHoraria:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Em horas.
+        link:
+          type: string
+          description: Endereço http ou https do certificado.
+        ativo:
+          type: boolean
+          description: A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+    Curso:
+      allOf:
+        - $ref: "#/components/schemas/DadosDoCurso"
+        - type: object
+          required: [id, ativo]
+          properties:
+            id:
+              type: integer
+              format: int64
+    NivelDeIdioma:
+      type: string
+      description: Nível geral ou da escala europeia.
+      enum: [basico, intermediario, avancado, fluente, nativo, a1, a2, b1, b2, c1, c2]
+    DadosDoIdioma:
+      type: object
+      required: [nome, nivel]
+      properties:
+        nome:
+          type: string
+        nivel:
+          $ref: "#/components/schemas/NivelDeIdioma"
+        ativo:
+          type: boolean
+          description: A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+    Idioma:
+      allOf:
+        - $ref: "#/components/schemas/DadosDoIdioma"
+        - type: object
+          required: [id, ativo]
+          properties:
+            id:
+              type: integer
+              format: int64
+    NivelDeTecnologia:
+      type: string
+      enum: [basico, intermediario, avancado]
+    UsoDeTecnologia:
+      type: string
+      enum: [profissional, pessoal, estudo, nao_declarar]
+    DadosDaTecnologia:
+      type: object
+      required: [nome, nivel, uso, experiencias, projetos]
+      properties:
+        nome:
+          type: string
+        nivel:
+          $ref: "#/components/schemas/NivelDeTecnologia"
+        uso:
+          $ref: "#/components/schemas/UsoDeTecnologia"
+        experiencias:
+          type: array
+          description: As experiências em que foi usada.
+          items:
+            type: integer
+            format: int64
+        projetos:
+          type: array
+          description: Os projetos em que foi usada.
+          items:
+            type: integer
+            format: int64
+        ativo:
+          type: boolean
+          description: A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+    Tecnologia:
+      allOf:
+        - $ref: "#/components/schemas/DadosDaTecnologia"
+        - type: object
+          required: [id, ativo]
+          properties:
+            id:
+              type: integer
+              format: int64
+    DadosDaRessalva:
+      type: object
+      description: Sobre um item só, pelo id dele ou por sobrePerfil. Sem nenhum, vale para a base inteira.
+      required: [texto]
+      properties:
+        texto:
+          type: string
+        sobrePerfil:
+          type: boolean
+        experienciaId:
+          type: integer
+          format: int64
+        projetoId:
+          type: integer
+          format: int64
+        realizacaoId:
+          type: integer
+          format: int64
+        formacaoId:
+          type: integer
+          format: int64
+        cursoId:
+          type: integer
+          format: int64
+        idiomaId:
+          type: integer
+          format: int64
+        tecnologiaId:
+          type: integer
+          format: int64
+    Ressalva:
+      allOf:
+        - $ref: "#/components/schemas/DadosDaRessalva"
+        - type: object
+          required: [id, sobrePerfil]
           properties:
             id:
               type: integer

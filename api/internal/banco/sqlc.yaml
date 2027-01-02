@@ -11,8 +11,8 @@ sql:
         output_models_file_name: models.gen.go
         output_files_suffix: .gen.go
         emit_pointers_for_null_types: true
-        # O sqlc trataria a palavra como plural inglês.
-        inflection_exclude_table_names: [experiencia]
+        # O sqlc trataria as palavras como plural inglês.
+        inflection_exclude_table_names: [experiencia, tecnologia, tecnologia_experiencia]
         overrides:
           - column: busca.situacao
             go_type:
@@ -27,3 +27,24 @@ sql:
               import: github.com/EduardoBllc/vagueiro/api/internal/contrato
               type: Modalidade
               pointer: true
+          - column: formacao.situacao
+            go_type:
+              import: github.com/EduardoBllc/vagueiro/api/internal/contrato
+              type: SituacaoDaFormacao
+          - column: formacao.grau
+            go_type:
+              import: github.com/EduardoBllc/vagueiro/api/internal/contrato
+              type: GrauDaFormacao
+              pointer: true
+          - column: idioma.nivel
+            go_type:
+              import: github.com/EduardoBllc/vagueiro/api/internal/contrato
+              type: NivelDeIdioma
+          - column: tecnologia.nivel
+            go_type:
+              import: github.com/EduardoBllc/vagueiro/api/internal/contrato
+              type: NivelDeTecnologia
+          - column: tecnologia.uso
+            go_type:
+              import: github.com/EduardoBllc/vagueiro/api/internal/contrato
+              type: UsoDeTecnologia
