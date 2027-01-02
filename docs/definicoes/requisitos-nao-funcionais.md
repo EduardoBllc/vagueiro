@@ -70,3 +70,6 @@
 - **RNF27** — Versões são tags semânticas na `main`. A instalação compila o executável na máquina, por
   um comando, e o app inicia com o login da pessoa.
 - **RNF28** — A interface é em português e segue as regras de acessibilidade do angular-eslint.
+- **RNF31** — Ações comuns sobre um item, como editar, remover, inativar e reativar, aparecem como ícone,
+  sem texto ao lado. O nome da ação aparece ao passar o mouse ou focar pelo teclado e é lido por leitor
+  de tela.
