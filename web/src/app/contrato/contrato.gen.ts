@@ -21,6 +21,138 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/perfil": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Devolve o perfil da pessoa, ou 404 se ela ainda não o preencheu. */
+        get: operations["consultarPerfil"];
+        /** Grava o perfil inteiro. */
+        put: operations["gravarPerfil"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/experiencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista as experiências, inclusive as inativas. */
+        get: operations["listarExperiencias"];
+        put?: never;
+        /** Cria uma experiência. */
+        post: operations["criarExperiencia"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/experiencias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Grava a experiência inteira; com ativo, também inativa ou reativa. */
+        put: operations["editarExperiencia"];
+        post?: never;
+        /** Remove a experiência, ou responde 409 se houver itens ligados (RN19). */
+        delete: operations["removerExperiencia"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projetos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista os projetos, inclusive os inativos. */
+        get: operations["listarProjetos"];
+        put?: never;
+        /** Cria um projeto. */
+        post: operations["criarProjeto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projetos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Grava o projeto inteiro; com ativo, também inativa ou reativa. */
+        put: operations["editarProjeto"];
+        post?: never;
+        /** Remove o projeto, ou responde 409 se houver itens ligados (RN19). */
+        delete: operations["removerProjeto"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/realizacoes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista as realizações, inclusive as inativas. */
+        get: operations["listarRealizacoes"];
+        put?: never;
+        /** Cria uma realização. */
+        post: operations["criarRealizacao"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/realizacoes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Grava a realização inteira; com ativo, também inativa ou reativa. */
+        put: operations["editarRealizacao"];
+        post?: never;
+        /** Remove a realização. */
+        delete: operations["removerRealizacao"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -41,6 +173,74 @@ export interface components {
             /** @enum {string} */
             status: SaudeStatus;
         };
+        Perfil: {
+            nome: string;
+            /** @description Título profissional. */
+            titulo?: string;
+            resumo?: string;
+            email?: string;
+            telefone?: string;
+            /** @description Cidade e estado. */
+            local?: string;
+            /** @description Endereços http ou https, na ordem em que aparecem. */
+            links: string[];
+        };
+        /** @description Ano e mês, como em 2026-03. */
+        Mes: string;
+        /** @enum {string} */
+        TipoDeContrato: TipoDeContrato;
+        /** @enum {string} */
+        Modalidade: Modalidade;
+        DadosDaExperiencia: {
+            cargo: string;
+            empresa: string;
+            inicio: components["schemas"]["Mes"];
+            /** @description Ausente na experiência atual. */
+            fim?: components["schemas"]["Mes"];
+            descricao?: string;
+            contrato?: components["schemas"]["TipoDeContrato"];
+            modalidade?: components["schemas"]["Modalidade"];
+            local?: string;
+            /** @description A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está. */
+            ativo?: boolean;
+        };
+        Experiencia: components["schemas"]["DadosDaExperiencia"] & {
+            /** Format: int64 */
+            id: number;
+        };
+        DadosDoProjeto: {
+            nome: string;
+            descricao: string;
+            /** @description Endereço http ou https. */
+            link?: string;
+            inicio?: components["schemas"]["Mes"];
+            fim?: components["schemas"]["Mes"];
+            /**
+             * Format: int64
+             * @description A experiência em que o projeto foi feito, se houver.
+             */
+            experienciaId?: number;
+            /** @description A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está. */
+            ativo?: boolean;
+        };
+        Projeto: components["schemas"]["DadosDoProjeto"] & {
+            /** Format: int64 */
+            id: number;
+        };
+        /** @description Ligada a uma experiência ou a um projeto, nunca aos dois. */
+        DadosDaRealizacao: {
+            texto: string;
+            /** Format: int64 */
+            experienciaId?: number;
+            /** Format: int64 */
+            projetoId?: number;
+            /** @description A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está. */
+            ativo?: boolean;
+        };
+        Realizacao: components["schemas"]["DadosDaRealizacao"] & {
+            /** Format: int64 */
+            id: number;
+        };
     };
     responses: {
         /** @description Todo erro da api, no formato Problem Details (RFC 9457, RNF26). */
@@ -53,7 +253,9 @@ export interface components {
             };
         };
     };
-    parameters: never;
+    parameters: {
+        Id: number;
+    };
     requestBodies: never;
     headers: never;
     pathItems: never;
@@ -82,10 +284,359 @@ export interface operations {
             default: components["responses"]["Erro"];
         };
     };
+    consultarPerfil: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description O perfil. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Perfil"];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    gravarPerfil: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Perfil"];
+            };
+        };
+        responses: {
+            /** @description O perfil gravado. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Perfil"];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    listarExperiencias: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description As experiências. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Experiencia"][];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    criarExperiencia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaExperiencia"];
+            };
+        };
+        responses: {
+            /** @description A experiência criada. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Experiencia"];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    editarExperiencia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaExperiencia"];
+            };
+        };
+        responses: {
+            /** @description A experiência gravada. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Experiencia"];
+                };
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    removerExperiencia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A experiência foi removida. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Erro"];
+            409: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    listarProjetos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Os projetos. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Projeto"][];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    criarProjeto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDoProjeto"];
+            };
+        };
+        responses: {
+            /** @description O projeto criado. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Projeto"];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    editarProjeto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDoProjeto"];
+            };
+        };
+        responses: {
+            /** @description O projeto gravado. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Projeto"];
+                };
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    removerProjeto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description O projeto foi removido. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Erro"];
+            409: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    listarRealizacoes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description As realizações. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Realizacao"][];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    criarRealizacao: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaRealizacao"];
+            };
+        };
+        responses: {
+            /** @description A realização criada. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Realizacao"];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    editarRealizacao: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaRealizacao"];
+            };
+        };
+        responses: {
+            /** @description A realização gravada. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Realizacao"];
+                };
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    removerRealizacao: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A realização foi removida. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
 }
 export enum ErroType {
     about_blank = "about:blank"
 }
 export enum SaudeStatus {
     ok = "ok"
+}
+export enum TipoDeContrato {
+    clt = "clt",
+    pj = "pj",
+    estagio = "estagio",
+    freelance = "freelance",
+    temporario = "temporario",
+    outro = "outro"
+}
+export enum Modalidade {
+    remoto = "remoto",
+    hibrido = "hibrido",
+    presencial = "presencial"
 }

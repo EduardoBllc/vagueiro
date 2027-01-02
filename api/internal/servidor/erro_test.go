@@ -24,6 +24,8 @@ const (
 )
 
 type apiQueFalha struct {
+	contrato.StrictServerInterface
+
 	falhar func() error
 }
 
@@ -63,7 +65,7 @@ func TestErroInesperadoResponde500ComStackTraceSoNoLog(t *testing.T) {
 			resposta := httptest.NewRecorder()
 			requisicao := httptest.NewRequestWithContext(t.Context(), http.MethodGet, enderecoDoApp+rotaSaude, nil)
 
-			servidor.NovoCom(slog.New(slog.NewTextHandler(&log, nil)), apiQueFalha{falhar}).ServeHTTP(resposta, requisicao)
+			servidor.NovoCom(slog.New(slog.NewTextHandler(&log, nil)), apiQueFalha{falhar: falhar}).ServeHTTP(resposta, requisicao)
 
 			corpo := resposta.Body.String()
 			conferirErro(t, resposta, http.StatusInternalServerError)
@@ -112,7 +114,7 @@ func TestErroDeRotaSegueOFormatoDaApi(t *testing.T) {
 func TestRespostaAbortadaDePropositoNaoViraErroNoLog(t *testing.T) {
 	var log bytes.Buffer
 	abortar := func() error { panic(http.ErrAbortHandler) }
-	app := httptest.NewServer(servidor.NovoCom(slog.New(slog.NewTextHandler(&log, nil)), apiQueFalha{abortar}))
+	app := httptest.NewServer(servidor.NovoCom(slog.New(slog.NewTextHandler(&log, nil)), apiQueFalha{falhar: abortar}))
 	defer app.Close()
 	requisicao, err := http.NewRequestWithContext(t.Context(), http.MethodGet, app.URL+rotaSaude, http.NoBody)
 	if err != nil {

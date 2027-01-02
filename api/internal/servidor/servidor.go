@@ -27,7 +27,7 @@ func montar(registro *slog.Logger, web fs.FS, implementacao contrato.StrictServe
 	contrato.HandlerWithOptions(
 		contrato.NewStrictHandlerWithOptions(implementacao, nil, contrato.StrictHTTPServerOptions{
 			RequestErrorHandlerFunc:  e.requisicaoInvalida,
-			ResponseErrorHandlerFunc: e.inesperado,
+			ResponseErrorHandlerFunc: e.falhaDaOperacao,
 		}),
 		contrato.StdHTTPServerOptions{BaseRouter: rotas, ErrorHandlerFunc: e.requisicaoInvalida},
 	)

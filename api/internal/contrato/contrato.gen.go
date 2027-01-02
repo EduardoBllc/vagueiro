@@ -29,6 +29,27 @@ func (e ErroType) Valid() bool {
 	}
 }
 
+// Defines values for Modalidade.
+const (
+	ModalidadeHibrido    Modalidade = "hibrido"
+	ModalidadePresencial Modalidade = "presencial"
+	ModalidadeRemoto     Modalidade = "remoto"
+)
+
+// Valid indicates whether the value is a known member of the Modalidade enum.
+func (e Modalidade) Valid() bool {
+	switch e {
+	case ModalidadeHibrido:
+		return true
+	case ModalidadePresencial:
+		return true
+	case ModalidadeRemoto:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SaudeStatus.
 const (
 	SaudeStatusOk SaudeStatus = "ok"
@@ -42,6 +63,83 @@ func (e SaudeStatus) Valid() bool {
 	default:
 		return false
 	}
+}
+
+// Defines values for TipoDeContrato.
+const (
+	TipoDeContratoClt        TipoDeContrato = "clt"
+	TipoDeContratoEstagio    TipoDeContrato = "estagio"
+	TipoDeContratoFreelance  TipoDeContrato = "freelance"
+	TipoDeContratoOutro      TipoDeContrato = "outro"
+	TipoDeContratoPj         TipoDeContrato = "pj"
+	TipoDeContratoTemporario TipoDeContrato = "temporario"
+)
+
+// Valid indicates whether the value is a known member of the TipoDeContrato enum.
+func (e TipoDeContrato) Valid() bool {
+	switch e {
+	case TipoDeContratoClt:
+		return true
+	case TipoDeContratoEstagio:
+		return true
+	case TipoDeContratoFreelance:
+		return true
+	case TipoDeContratoOutro:
+		return true
+	case TipoDeContratoPj:
+		return true
+	case TipoDeContratoTemporario:
+		return true
+	default:
+		return false
+	}
+}
+
+// DadosDaExperiencia defines model for DadosDaExperiencia.
+type DadosDaExperiencia struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo     *bool           `json:"ativo,omitempty"`
+	Cargo     string          `json:"cargo"`
+	Contrato  *TipoDeContrato `json:"contrato,omitempty"`
+	Descricao *string         `json:"descricao,omitempty"`
+	Empresa   string          `json:"empresa"`
+
+	// Fim Ausente na experiência atual.
+	Fim *Mes `json:"fim,omitempty"`
+
+	// Inicio Ano e mês, como em 2026-03.
+	Inicio     Mes         `json:"inicio"`
+	Local      *string     `json:"local,omitempty"`
+	Modalidade *Modalidade `json:"modalidade,omitempty"`
+}
+
+// DadosDaRealizacao Ligada a uma experiência ou a um projeto, nunca aos dois.
+type DadosDaRealizacao struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo         *bool  `json:"ativo,omitempty"`
+	ExperienciaId *int64 `json:"experienciaId,omitempty"`
+	ProjetoId     *int64 `json:"projetoId,omitempty"`
+	Texto         string `json:"texto"`
+}
+
+// DadosDoProjeto defines model for DadosDoProjeto.
+type DadosDoProjeto struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo     *bool  `json:"ativo,omitempty"`
+	Descricao string `json:"descricao"`
+
+	// ExperienciaId A experiência em que o projeto foi feito, se houver.
+	ExperienciaId *int64 `json:"experienciaId,omitempty"`
+
+	// Fim Ano e mês, como em 2026-03.
+	Fim *Mes `json:"fim,omitempty"`
+
+	// Inicio Ano e mês, como em 2026-03.
+	Inicio *Mes `json:"inicio,omitempty"`
+
+	// Link Endereço http ou https.
+	Link *string `json:"link,omitempty"`
+	Nome string  `json:"nome"`
 }
 
 // Erro defines model for Erro.
@@ -60,6 +158,79 @@ type Erro struct {
 // ErroType Sempre about:blank, porque o status HTTP já identifica o tipo do erro.
 type ErroType string
 
+// Experiencia defines model for Experiencia.
+type Experiencia struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo     bool            `json:"ativo"`
+	Cargo     string          `json:"cargo"`
+	Contrato  *TipoDeContrato `json:"contrato,omitempty"`
+	Descricao *string         `json:"descricao,omitempty"`
+	Empresa   string          `json:"empresa"`
+
+	// Fim Ausente na experiência atual.
+	Fim *Mes  `json:"fim,omitempty"`
+	Id  int64 `json:"id"`
+
+	// Inicio Ano e mês, como em 2026-03.
+	Inicio     Mes         `json:"inicio"`
+	Local      *string     `json:"local,omitempty"`
+	Modalidade *Modalidade `json:"modalidade,omitempty"`
+}
+
+// Mes Ano e mês, como em 2026-03.
+type Mes = string
+
+// Modalidade defines model for Modalidade.
+type Modalidade string
+
+// Perfil defines model for Perfil.
+type Perfil struct {
+	Email *string `json:"email,omitempty"`
+
+	// Links Endereços http ou https, na ordem em que aparecem.
+	Links []string `json:"links"`
+
+	// Local Cidade e estado.
+	Local    *string `json:"local,omitempty"`
+	Nome     string  `json:"nome"`
+	Resumo   *string `json:"resumo,omitempty"`
+	Telefone *string `json:"telefone,omitempty"`
+
+	// Titulo Título profissional.
+	Titulo *string `json:"titulo,omitempty"`
+}
+
+// Projeto defines model for Projeto.
+type Projeto struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo     bool   `json:"ativo"`
+	Descricao string `json:"descricao"`
+
+	// ExperienciaId A experiência em que o projeto foi feito, se houver.
+	ExperienciaId *int64 `json:"experienciaId,omitempty"`
+
+	// Fim Ano e mês, como em 2026-03.
+	Fim *Mes  `json:"fim,omitempty"`
+	Id  int64 `json:"id"`
+
+	// Inicio Ano e mês, como em 2026-03.
+	Inicio *Mes `json:"inicio,omitempty"`
+
+	// Link Endereço http ou https.
+	Link *string `json:"link,omitempty"`
+	Nome string  `json:"nome"`
+}
+
+// Realizacao defines model for Realizacao.
+type Realizacao struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo         bool   `json:"ativo"`
+	ExperienciaId *int64 `json:"experienciaId,omitempty"`
+	Id            int64  `json:"id"`
+	ProjetoId     *int64 `json:"projetoId,omitempty"`
+	Texto         string `json:"texto"`
+}
+
 // Saude defines model for Saude.
 type Saude struct {
 	Status SaudeStatus `json:"status"`
@@ -68,11 +239,80 @@ type Saude struct {
 // SaudeStatus defines model for Saude.Status.
 type SaudeStatus string
 
+// TipoDeContrato defines model for TipoDeContrato.
+type TipoDeContrato string
+
+// Id defines model for Id.
+type Id = int64
+
+// CriarExperienciaJSONRequestBody defines body for CriarExperiencia for application/json ContentType.
+type CriarExperienciaJSONRequestBody = DadosDaExperiencia
+
+// EditarExperienciaJSONRequestBody defines body for EditarExperiencia for application/json ContentType.
+type EditarExperienciaJSONRequestBody = DadosDaExperiencia
+
+// GravarPerfilJSONRequestBody defines body for GravarPerfil for application/json ContentType.
+type GravarPerfilJSONRequestBody = Perfil
+
+// CriarProjetoJSONRequestBody defines body for CriarProjeto for application/json ContentType.
+type CriarProjetoJSONRequestBody = DadosDoProjeto
+
+// EditarProjetoJSONRequestBody defines body for EditarProjeto for application/json ContentType.
+type EditarProjetoJSONRequestBody = DadosDoProjeto
+
+// CriarRealizacaoJSONRequestBody defines body for CriarRealizacao for application/json ContentType.
+type CriarRealizacaoJSONRequestBody = DadosDaRealizacao
+
+// EditarRealizacaoJSONRequestBody defines body for EditarRealizacao for application/json ContentType.
+type EditarRealizacaoJSONRequestBody = DadosDaRealizacao
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// ListarExperiencias Lista as experiências, inclusive as inativas.
+	// (GET /api/experiencias)
+	ListarExperiencias(w http.ResponseWriter, r *http.Request)
+	// CriarExperiencia Cria uma experiência.
+	// (POST /api/experiencias)
+	CriarExperiencia(w http.ResponseWriter, r *http.Request)
+	// RemoverExperiencia Remove a experiência, ou responde 409 se houver itens ligados (RN19).
+	// (DELETE /api/experiencias/{id})
+	RemoverExperiencia(w http.ResponseWriter, r *http.Request, id Id)
+	// EditarExperiencia Grava a experiência inteira; com ativo, também inativa ou reativa.
+	// (PUT /api/experiencias/{id})
+	EditarExperiencia(w http.ResponseWriter, r *http.Request, id Id)
 	// ConsultarSaude Diz se a api e o banco estão no ar.
 	// (GET /api/health)
 	ConsultarSaude(w http.ResponseWriter, r *http.Request)
+	// ConsultarPerfil Devolve o perfil da pessoa, ou 404 se ela ainda não o preencheu.
+	// (GET /api/perfil)
+	ConsultarPerfil(w http.ResponseWriter, r *http.Request)
+	// GravarPerfil Grava o perfil inteiro.
+	// (PUT /api/perfil)
+	GravarPerfil(w http.ResponseWriter, r *http.Request)
+	// ListarProjetos Lista os projetos, inclusive os inativos.
+	// (GET /api/projetos)
+	ListarProjetos(w http.ResponseWriter, r *http.Request)
+	// CriarProjeto Cria um projeto.
+	// (POST /api/projetos)
+	CriarProjeto(w http.ResponseWriter, r *http.Request)
+	// RemoverProjeto Remove o projeto, ou responde 409 se houver itens ligados (RN19).
+	// (DELETE /api/projetos/{id})
+	RemoverProjeto(w http.ResponseWriter, r *http.Request, id Id)
+	// EditarProjeto Grava o projeto inteiro; com ativo, também inativa ou reativa.
+	// (PUT /api/projetos/{id})
+	EditarProjeto(w http.ResponseWriter, r *http.Request, id Id)
+	// ListarRealizacoes Lista as realizações, inclusive as inativas.
+	// (GET /api/realizacoes)
+	ListarRealizacoes(w http.ResponseWriter, r *http.Request)
+	// CriarRealizacao Cria uma realização.
+	// (POST /api/realizacoes)
+	CriarRealizacao(w http.ResponseWriter, r *http.Request)
+	// RemoverRealizacao Remove a realização.
+	// (DELETE /api/realizacoes/{id})
+	RemoverRealizacao(w http.ResponseWriter, r *http.Request, id Id)
+	// EditarRealizacao Grava a realização inteira; com ativo, também inativa ou reativa.
+	// (PUT /api/realizacoes/{id})
+	EditarRealizacao(w http.ResponseWriter, r *http.Request, id Id)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -84,11 +324,279 @@ type ServerInterfaceWrapper struct {
 
 type MiddlewareFunc func(http.Handler) http.Handler
 
+// ListarExperiencias operation middleware
+func (siw *ServerInterfaceWrapper) ListarExperiencias(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListarExperiencias(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CriarExperiencia operation middleware
+func (siw *ServerInterfaceWrapper) CriarExperiencia(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CriarExperiencia(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RemoverExperiencia operation middleware
+func (siw *ServerInterfaceWrapper) RemoverExperiencia(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RemoverExperiencia(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EditarExperiencia operation middleware
+func (siw *ServerInterfaceWrapper) EditarExperiencia(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EditarExperiencia(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ConsultarSaude operation middleware
 func (siw *ServerInterfaceWrapper) ConsultarSaude(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ConsultarSaude(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ConsultarPerfil operation middleware
+func (siw *ServerInterfaceWrapper) ConsultarPerfil(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ConsultarPerfil(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GravarPerfil operation middleware
+func (siw *ServerInterfaceWrapper) GravarPerfil(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GravarPerfil(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListarProjetos operation middleware
+func (siw *ServerInterfaceWrapper) ListarProjetos(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListarProjetos(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CriarProjeto operation middleware
+func (siw *ServerInterfaceWrapper) CriarProjeto(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CriarProjeto(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RemoverProjeto operation middleware
+func (siw *ServerInterfaceWrapper) RemoverProjeto(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RemoverProjeto(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EditarProjeto operation middleware
+func (siw *ServerInterfaceWrapper) EditarProjeto(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EditarProjeto(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListarRealizacoes operation middleware
+func (siw *ServerInterfaceWrapper) ListarRealizacoes(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListarRealizacoes(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CriarRealizacao operation middleware
+func (siw *ServerInterfaceWrapper) CriarRealizacao(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CriarRealizacao(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RemoverRealizacao operation middleware
+func (siw *ServerInterfaceWrapper) RemoverRealizacao(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RemoverRealizacao(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EditarRealizacao operation middleware
+func (siw *ServerInterfaceWrapper) EditarRealizacao(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EditarRealizacao(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -219,11 +727,221 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	}
 
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/health", wrapper.ConsultarSaude)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/perfil", wrapper.ConsultarPerfil)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/perfil", wrapper.GravarPerfil)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/experiencias", wrapper.ListarExperiencias)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/experiencias", wrapper.CriarExperiencia)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/experiencias/{id}", wrapper.RemoverExperiencia)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/experiencias/{id}", wrapper.EditarExperiencia)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/projetos", wrapper.ListarProjetos)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/projetos", wrapper.CriarProjeto)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/projetos/{id}", wrapper.RemoverProjeto)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/projetos/{id}", wrapper.EditarProjeto)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/realizacoes", wrapper.ListarRealizacoes)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/realizacoes", wrapper.CriarRealizacao)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/realizacoes/{id}", wrapper.RemoverRealizacao)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/realizacoes/{id}", wrapper.EditarRealizacao)
 
 	return m
 }
 
 type ErroApplicationProblemPlusJSONResponse Erro
+
+type ListarExperienciasRequestObject struct {
+}
+
+type ListarExperienciasResponseObject interface {
+	VisitListarExperienciasResponse(w http.ResponseWriter) error
+}
+
+type ListarExperiencias200JSONResponse []Experiencia
+
+func (response ListarExperiencias200JSONResponse) VisitListarExperienciasResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarExperienciasdefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ListarExperienciasdefaultApplicationProblemPlusJSONResponse) VisitListarExperienciasResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarExperienciaRequestObject struct {
+	Body *CriarExperienciaJSONRequestBody
+}
+
+type CriarExperienciaResponseObject interface {
+	VisitCriarExperienciaResponse(w http.ResponseWriter) error
+}
+
+type CriarExperiencia201JSONResponse Experiencia
+
+func (response CriarExperiencia201JSONResponse) VisitCriarExperienciaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarExperienciadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response CriarExperienciadefaultApplicationProblemPlusJSONResponse) VisitCriarExperienciaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverExperienciaRequestObject struct {
+	Id Id `json:"id"`
+}
+
+type RemoverExperienciaResponseObject interface {
+	VisitRemoverExperienciaResponse(w http.ResponseWriter) error
+}
+
+type RemoverExperiencia204Response struct {
+}
+
+func (response RemoverExperiencia204Response) VisitRemoverExperienciaResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RemoverExperiencia404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response RemoverExperiencia404ApplicationProblemPlusJSONResponse) VisitRemoverExperienciaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverExperiencia409ApplicationProblemPlusJSONResponse Erro
+
+func (response RemoverExperiencia409ApplicationProblemPlusJSONResponse) VisitRemoverExperienciaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverExperienciadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response RemoverExperienciadefaultApplicationProblemPlusJSONResponse) VisitRemoverExperienciaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarExperienciaRequestObject struct {
+	Id   Id `json:"id"`
+	Body *EditarExperienciaJSONRequestBody
+}
+
+type EditarExperienciaResponseObject interface {
+	VisitEditarExperienciaResponse(w http.ResponseWriter) error
+}
+
+type EditarExperiencia200JSONResponse Experiencia
+
+func (response EditarExperiencia200JSONResponse) VisitEditarExperienciaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarExperiencia404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response EditarExperiencia404ApplicationProblemPlusJSONResponse) VisitEditarExperienciaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarExperienciadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response EditarExperienciadefaultApplicationProblemPlusJSONResponse) VisitEditarExperienciaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
 
 type ConsultarSaudeRequestObject struct {
 }
@@ -279,11 +997,508 @@ func (response ConsultarSaudedefaultApplicationProblemPlusJSONResponse) VisitCon
 	return err
 }
 
+type ConsultarPerfilRequestObject struct {
+}
+
+type ConsultarPerfilResponseObject interface {
+	VisitConsultarPerfilResponse(w http.ResponseWriter) error
+}
+
+type ConsultarPerfil200JSONResponse Perfil
+
+func (response ConsultarPerfil200JSONResponse) VisitConsultarPerfilResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConsultarPerfildefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ConsultarPerfildefaultApplicationProblemPlusJSONResponse) VisitConsultarPerfilResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GravarPerfilRequestObject struct {
+	Body *GravarPerfilJSONRequestBody
+}
+
+type GravarPerfilResponseObject interface {
+	VisitGravarPerfilResponse(w http.ResponseWriter) error
+}
+
+type GravarPerfil200JSONResponse Perfil
+
+func (response GravarPerfil200JSONResponse) VisitGravarPerfilResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GravarPerfildefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response GravarPerfildefaultApplicationProblemPlusJSONResponse) VisitGravarPerfilResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarProjetosRequestObject struct {
+}
+
+type ListarProjetosResponseObject interface {
+	VisitListarProjetosResponse(w http.ResponseWriter) error
+}
+
+type ListarProjetos200JSONResponse []Projeto
+
+func (response ListarProjetos200JSONResponse) VisitListarProjetosResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarProjetosdefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ListarProjetosdefaultApplicationProblemPlusJSONResponse) VisitListarProjetosResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarProjetoRequestObject struct {
+	Body *CriarProjetoJSONRequestBody
+}
+
+type CriarProjetoResponseObject interface {
+	VisitCriarProjetoResponse(w http.ResponseWriter) error
+}
+
+type CriarProjeto201JSONResponse Projeto
+
+func (response CriarProjeto201JSONResponse) VisitCriarProjetoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarProjetodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response CriarProjetodefaultApplicationProblemPlusJSONResponse) VisitCriarProjetoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverProjetoRequestObject struct {
+	Id Id `json:"id"`
+}
+
+type RemoverProjetoResponseObject interface {
+	VisitRemoverProjetoResponse(w http.ResponseWriter) error
+}
+
+type RemoverProjeto204Response struct {
+}
+
+func (response RemoverProjeto204Response) VisitRemoverProjetoResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RemoverProjeto404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response RemoverProjeto404ApplicationProblemPlusJSONResponse) VisitRemoverProjetoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverProjeto409ApplicationProblemPlusJSONResponse Erro
+
+func (response RemoverProjeto409ApplicationProblemPlusJSONResponse) VisitRemoverProjetoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverProjetodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response RemoverProjetodefaultApplicationProblemPlusJSONResponse) VisitRemoverProjetoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarProjetoRequestObject struct {
+	Id   Id `json:"id"`
+	Body *EditarProjetoJSONRequestBody
+}
+
+type EditarProjetoResponseObject interface {
+	VisitEditarProjetoResponse(w http.ResponseWriter) error
+}
+
+type EditarProjeto200JSONResponse Projeto
+
+func (response EditarProjeto200JSONResponse) VisitEditarProjetoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarProjeto404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response EditarProjeto404ApplicationProblemPlusJSONResponse) VisitEditarProjetoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarProjetodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response EditarProjetodefaultApplicationProblemPlusJSONResponse) VisitEditarProjetoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarRealizacoesRequestObject struct {
+}
+
+type ListarRealizacoesResponseObject interface {
+	VisitListarRealizacoesResponse(w http.ResponseWriter) error
+}
+
+type ListarRealizacoes200JSONResponse []Realizacao
+
+func (response ListarRealizacoes200JSONResponse) VisitListarRealizacoesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarRealizacoesdefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ListarRealizacoesdefaultApplicationProblemPlusJSONResponse) VisitListarRealizacoesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarRealizacaoRequestObject struct {
+	Body *CriarRealizacaoJSONRequestBody
+}
+
+type CriarRealizacaoResponseObject interface {
+	VisitCriarRealizacaoResponse(w http.ResponseWriter) error
+}
+
+type CriarRealizacao201JSONResponse Realizacao
+
+func (response CriarRealizacao201JSONResponse) VisitCriarRealizacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarRealizacaodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response CriarRealizacaodefaultApplicationProblemPlusJSONResponse) VisitCriarRealizacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverRealizacaoRequestObject struct {
+	Id Id `json:"id"`
+}
+
+type RemoverRealizacaoResponseObject interface {
+	VisitRemoverRealizacaoResponse(w http.ResponseWriter) error
+}
+
+type RemoverRealizacao204Response struct {
+}
+
+func (response RemoverRealizacao204Response) VisitRemoverRealizacaoResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RemoverRealizacao404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response RemoverRealizacao404ApplicationProblemPlusJSONResponse) VisitRemoverRealizacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverRealizacaodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response RemoverRealizacaodefaultApplicationProblemPlusJSONResponse) VisitRemoverRealizacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarRealizacaoRequestObject struct {
+	Id   Id `json:"id"`
+	Body *EditarRealizacaoJSONRequestBody
+}
+
+type EditarRealizacaoResponseObject interface {
+	VisitEditarRealizacaoResponse(w http.ResponseWriter) error
+}
+
+type EditarRealizacao200JSONResponse Realizacao
+
+func (response EditarRealizacao200JSONResponse) VisitEditarRealizacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarRealizacao404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response EditarRealizacao404ApplicationProblemPlusJSONResponse) VisitEditarRealizacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarRealizacaodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response EditarRealizacaodefaultApplicationProblemPlusJSONResponse) VisitEditarRealizacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+	// ListarExperiencias Lista as experiências, inclusive as inativas.
+	// (GET /api/experiencias)
+	ListarExperiencias(ctx context.Context, request ListarExperienciasRequestObject) (ListarExperienciasResponseObject, error)
+	// CriarExperiencia Cria uma experiência.
+	// (POST /api/experiencias)
+	CriarExperiencia(ctx context.Context, request CriarExperienciaRequestObject) (CriarExperienciaResponseObject, error)
+	// RemoverExperiencia Remove a experiência, ou responde 409 se houver itens ligados (RN19).
+	// (DELETE /api/experiencias/{id})
+	RemoverExperiencia(ctx context.Context, request RemoverExperienciaRequestObject) (RemoverExperienciaResponseObject, error)
+	// EditarExperiencia Grava a experiência inteira; com ativo, também inativa ou reativa.
+	// (PUT /api/experiencias/{id})
+	EditarExperiencia(ctx context.Context, request EditarExperienciaRequestObject) (EditarExperienciaResponseObject, error)
 	// ConsultarSaude Diz se a api e o banco estão no ar.
 	// (GET /api/health)
 	ConsultarSaude(ctx context.Context, request ConsultarSaudeRequestObject) (ConsultarSaudeResponseObject, error)
+	// ConsultarPerfil Devolve o perfil da pessoa, ou 404 se ela ainda não o preencheu.
+	// (GET /api/perfil)
+	ConsultarPerfil(ctx context.Context, request ConsultarPerfilRequestObject) (ConsultarPerfilResponseObject, error)
+	// GravarPerfil Grava o perfil inteiro.
+	// (PUT /api/perfil)
+	GravarPerfil(ctx context.Context, request GravarPerfilRequestObject) (GravarPerfilResponseObject, error)
+	// ListarProjetos Lista os projetos, inclusive os inativos.
+	// (GET /api/projetos)
+	ListarProjetos(ctx context.Context, request ListarProjetosRequestObject) (ListarProjetosResponseObject, error)
+	// CriarProjeto Cria um projeto.
+	// (POST /api/projetos)
+	CriarProjeto(ctx context.Context, request CriarProjetoRequestObject) (CriarProjetoResponseObject, error)
+	// RemoverProjeto Remove o projeto, ou responde 409 se houver itens ligados (RN19).
+	// (DELETE /api/projetos/{id})
+	RemoverProjeto(ctx context.Context, request RemoverProjetoRequestObject) (RemoverProjetoResponseObject, error)
+	// EditarProjeto Grava o projeto inteiro; com ativo, também inativa ou reativa.
+	// (PUT /api/projetos/{id})
+	EditarProjeto(ctx context.Context, request EditarProjetoRequestObject) (EditarProjetoResponseObject, error)
+	// ListarRealizacoes Lista as realizações, inclusive as inativas.
+	// (GET /api/realizacoes)
+	ListarRealizacoes(ctx context.Context, request ListarRealizacoesRequestObject) (ListarRealizacoesResponseObject, error)
+	// CriarRealizacao Cria uma realização.
+	// (POST /api/realizacoes)
+	CriarRealizacao(ctx context.Context, request CriarRealizacaoRequestObject) (CriarRealizacaoResponseObject, error)
+	// RemoverRealizacao Remove a realização.
+	// (DELETE /api/realizacoes/{id})
+	RemoverRealizacao(ctx context.Context, request RemoverRealizacaoRequestObject) (RemoverRealizacaoResponseObject, error)
+	// EditarRealizacao Grava a realização inteira; com ativo, também inativa ou reativa.
+	// (PUT /api/realizacoes/{id})
+	EditarRealizacao(ctx context.Context, request EditarRealizacaoRequestObject) (EditarRealizacaoResponseObject, error)
 }
 
 // StrictHandlerFunc and StrictMiddlewareFunc are type aliases rather than
@@ -328,6 +1543,120 @@ type strictHandler struct {
 	options     StrictHTTPServerOptions
 }
 
+// ListarExperiencias operation middleware
+func (sh *strictHandler) ListarExperiencias(w http.ResponseWriter, r *http.Request) {
+	var request ListarExperienciasRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListarExperiencias(ctx, request.(ListarExperienciasRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListarExperiencias")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListarExperienciasResponseObject); ok {
+		if err := validResponse.VisitListarExperienciasResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CriarExperiencia operation middleware
+func (sh *strictHandler) CriarExperiencia(w http.ResponseWriter, r *http.Request) {
+	var request CriarExperienciaRequestObject
+
+	var body CriarExperienciaJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CriarExperiencia(ctx, request.(CriarExperienciaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CriarExperiencia")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CriarExperienciaResponseObject); ok {
+		if err := validResponse.VisitCriarExperienciaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RemoverExperiencia operation middleware
+func (sh *strictHandler) RemoverExperiencia(w http.ResponseWriter, r *http.Request, id Id) {
+	var request RemoverExperienciaRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.RemoverExperiencia(ctx, request.(RemoverExperienciaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RemoverExperiencia")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RemoverExperienciaResponseObject); ok {
+		if err := validResponse.VisitRemoverExperienciaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EditarExperiencia operation middleware
+func (sh *strictHandler) EditarExperiencia(w http.ResponseWriter, r *http.Request, id Id) {
+	var request EditarExperienciaRequestObject
+
+	request.Id = id
+
+	var body EditarExperienciaJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.EditarExperiencia(ctx, request.(EditarExperienciaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EditarExperiencia")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EditarExperienciaResponseObject); ok {
+		if err := validResponse.VisitEditarExperienciaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ConsultarSaude operation middleware
 func (sh *strictHandler) ConsultarSaude(w http.ResponseWriter, r *http.Request) {
 	var request ConsultarSaudeRequestObject
@@ -345,6 +1674,289 @@ func (sh *strictHandler) ConsultarSaude(w http.ResponseWriter, r *http.Request) 
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ConsultarSaudeResponseObject); ok {
 		if err := validResponse.VisitConsultarSaudeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ConsultarPerfil operation middleware
+func (sh *strictHandler) ConsultarPerfil(w http.ResponseWriter, r *http.Request) {
+	var request ConsultarPerfilRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ConsultarPerfil(ctx, request.(ConsultarPerfilRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ConsultarPerfil")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ConsultarPerfilResponseObject); ok {
+		if err := validResponse.VisitConsultarPerfilResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GravarPerfil operation middleware
+func (sh *strictHandler) GravarPerfil(w http.ResponseWriter, r *http.Request) {
+	var request GravarPerfilRequestObject
+
+	var body GravarPerfilJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GravarPerfil(ctx, request.(GravarPerfilRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GravarPerfil")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GravarPerfilResponseObject); ok {
+		if err := validResponse.VisitGravarPerfilResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListarProjetos operation middleware
+func (sh *strictHandler) ListarProjetos(w http.ResponseWriter, r *http.Request) {
+	var request ListarProjetosRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListarProjetos(ctx, request.(ListarProjetosRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListarProjetos")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListarProjetosResponseObject); ok {
+		if err := validResponse.VisitListarProjetosResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CriarProjeto operation middleware
+func (sh *strictHandler) CriarProjeto(w http.ResponseWriter, r *http.Request) {
+	var request CriarProjetoRequestObject
+
+	var body CriarProjetoJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CriarProjeto(ctx, request.(CriarProjetoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CriarProjeto")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CriarProjetoResponseObject); ok {
+		if err := validResponse.VisitCriarProjetoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RemoverProjeto operation middleware
+func (sh *strictHandler) RemoverProjeto(w http.ResponseWriter, r *http.Request, id Id) {
+	var request RemoverProjetoRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.RemoverProjeto(ctx, request.(RemoverProjetoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RemoverProjeto")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RemoverProjetoResponseObject); ok {
+		if err := validResponse.VisitRemoverProjetoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EditarProjeto operation middleware
+func (sh *strictHandler) EditarProjeto(w http.ResponseWriter, r *http.Request, id Id) {
+	var request EditarProjetoRequestObject
+
+	request.Id = id
+
+	var body EditarProjetoJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.EditarProjeto(ctx, request.(EditarProjetoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EditarProjeto")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EditarProjetoResponseObject); ok {
+		if err := validResponse.VisitEditarProjetoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListarRealizacoes operation middleware
+func (sh *strictHandler) ListarRealizacoes(w http.ResponseWriter, r *http.Request) {
+	var request ListarRealizacoesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListarRealizacoes(ctx, request.(ListarRealizacoesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListarRealizacoes")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListarRealizacoesResponseObject); ok {
+		if err := validResponse.VisitListarRealizacoesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CriarRealizacao operation middleware
+func (sh *strictHandler) CriarRealizacao(w http.ResponseWriter, r *http.Request) {
+	var request CriarRealizacaoRequestObject
+
+	var body CriarRealizacaoJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CriarRealizacao(ctx, request.(CriarRealizacaoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CriarRealizacao")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CriarRealizacaoResponseObject); ok {
+		if err := validResponse.VisitCriarRealizacaoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RemoverRealizacao operation middleware
+func (sh *strictHandler) RemoverRealizacao(w http.ResponseWriter, r *http.Request, id Id) {
+	var request RemoverRealizacaoRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.RemoverRealizacao(ctx, request.(RemoverRealizacaoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RemoverRealizacao")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RemoverRealizacaoResponseObject); ok {
+		if err := validResponse.VisitRemoverRealizacaoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EditarRealizacao operation middleware
+func (sh *strictHandler) EditarRealizacao(w http.ResponseWriter, r *http.Request, id Id) {
+	var request EditarRealizacaoRequestObject
+
+	request.Id = id
+
+	var body EditarRealizacaoJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.EditarRealizacao(ctx, request.(EditarRealizacaoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EditarRealizacao")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EditarRealizacaoResponseObject); ok {
+		if err := validResponse.VisitEditarRealizacaoResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
