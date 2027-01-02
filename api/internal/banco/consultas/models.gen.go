@@ -5,13 +5,61 @@
 package consultas
 
 import (
-	"database/sql"
 	"time"
+
+	"github.com/EduardoBllc/vagueiro/api/internal/contrato"
 )
 
 type Busca struct {
 	ID          int64
 	Situacao    SituacaoBusca
 	IniciadaEm  time.Time
-	TerminadaEm sql.NullTime
+	TerminadaEm *time.Time
+}
+
+type Experiencia struct {
+	ID         int64
+	Cargo      string
+	Empresa    string
+	Inicio     string
+	Fim        *string
+	Descricao  *string
+	Contrato   *contrato.TipoDeContrato
+	Modalidade *contrato.Modalidade
+	Local      *string
+	Ativo      bool
+}
+
+type Perfil struct {
+	ID       int64
+	Nome     string
+	Titulo   *string
+	Resumo   *string
+	Email    *string
+	Telefone *string
+	Local    *string
+}
+
+type PerfilLink struct {
+	Posicao  int64
+	Endereco string
+}
+
+type Projeto struct {
+	ID            int64
+	Nome          string
+	Descricao     string
+	Link          *string
+	Inicio        *string
+	Fim           *string
+	ExperienciaID *int64
+	Ativo         bool
+}
+
+type Realizacao struct {
+	ID            int64
+	Texto         string
+	ExperienciaID *int64
+	ProjetoID     *int64
+	Ativo         bool
 }

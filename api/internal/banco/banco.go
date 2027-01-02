@@ -32,6 +32,9 @@ const (
 //go:embed migracoes/*.sql
 var migracoes embed.FS
 
+// ErrVinculo diz que a escrita deixaria um item ligado a outro que não existe.
+var ErrVinculo = errors.New("vínculo com um item que não existe")
+
 // Banco guarda a conexão compartilhada pelo app.
 type Banco struct {
 	conexao *sql.DB
@@ -86,6 +89,9 @@ func (b *Banco) Transacao(ctx context.Context, trabalho func(*consultas.Queries)
 	defer func() { _ = transacao.Rollback() }()
 
 	if err := trabalho(consultas.New(transacao)); err != nil {
+		if errors.Is(err, sqlite3.CONSTRAINT_FOREIGNKEY) {
+			return errors.Join(ErrVinculo, err)
+		}
 		return err
 	}
 	if err := transacao.Commit(); err != nil {

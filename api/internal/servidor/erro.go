@@ -48,6 +48,15 @@ func (e erros) requisicaoInvalida(w http.ResponseWriter, r *http.Request, _ erro
 	e.responder(w, r, http.StatusBadRequest, detalheRequisicaoInvalida)
 }
 
+// falhaDaOperacao separa o que a pessoa pode corrigir do erro inesperado.
+func (e erros) falhaDaOperacao(w http.ResponseWriter, r *http.Request, err error) {
+	if recusada, ok := errors.AsType[recusa](err); ok {
+		e.responder(w, r, recusada.status, recusada.detalhe)
+		return
+	}
+	e.inesperado(w, r, err)
+}
+
 // inesperado grava a causa inteira: mensagem de erro e valor de panic nunca podem levar conteúdo da
 // pessoa nem credencial (RNF07).
 func (e erros) inesperado(w http.ResponseWriter, r *http.Request, causa error) {
