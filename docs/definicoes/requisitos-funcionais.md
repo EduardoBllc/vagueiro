@@ -4,7 +4,8 @@
 
 - **RF01** — Importar a base de um arquivo Markdown: a IA propõe os itens, a pessoa revisa e confirma
   (RN01).
-- **RF02** — Ver, criar, editar e remover os itens da base e as ressalvas.
+- **RF02** — Ver, criar, editar, inativar, reativar e remover os itens da base e as ressalvas, conforme a
+  RN18 e a RN19. O perfil é único: só é visto e editado.
 - **RF03** — Exportar a base em Markdown.
 
 ## Vagas
