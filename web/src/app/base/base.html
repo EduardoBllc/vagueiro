@@ -1,0 +1,43 @@
+@if (falha(); as mensagem) {
+  <main class="flex flex-col items-start gap-3 p-6">
+    <p class="text-destructive font-medium" role="alert">{{ mensagem }}</p>
+    <button hlmBtn type="button" (click)="dados.conteudo.reload()">Tentar de novo</button>
+  </main>
+} @else if (dados.conteudo.isLoading()) {
+  <p class="text-muted-foreground p-6" role="status">Carregando…</p>
+} @else {
+  <div
+    class="grid h-full grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[13rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]"
+  >
+    <nav
+      aria-label="Tipos de item"
+      class="flex gap-1 overflow-auto border-b p-3 md:flex-col md:border-r md:border-b-0"
+    >
+      @for (tipo of menu(); track tipo.rota) {
+        <a
+          ariaCurrentWhenActive="page"
+          class="hover:bg-muted shrink-0 rounded-md px-3 py-2"
+          routerLinkActive="bg-muted font-semibold"
+          [routerLink]="tipo.rota"
+        >
+          <span class="flex justify-between gap-2">
+            {{ tipo.nome }}
+            @if (tipo.quantos !== null) {
+              <span>{{ tipo.quantos }}</span>
+            }
+          </span>
+          @if (tipo.nota) {
+            <span class="text-muted-foreground block text-xs font-normal">{{ tipo.nota }}</span>
+          }
+        </a>
+      }
+    </nav>
+    <main
+      class="overflow-y-auto scroll-smooth p-4 outline-none motion-reduce:scroll-auto md:p-6"
+      tabindex="-1"
+      [id]="ID_DO_CONTEUDO"
+    >
+      <router-outlet />
+    </main>
+  </div>
+}

@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { HlmToasterImports } from '@spartan-ng/helm/sonner';
 
 @Component({
-  imports: [HlmToasterImports, RouterOutlet],
+  host: { class: 'flex h-dvh flex-col overflow-hidden' },
+  imports: [HlmToasterImports, RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-root',
-  template: `
-    <router-outlet />
-    <hlm-toaster />
-  `,
+  templateUrl: './app.html',
 })
 export class App {}

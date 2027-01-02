@@ -6,6 +6,7 @@ import { mensagemDe } from '../erro/avisar-erro';
 import { Saude } from '../saude/saude';
 
 @Component({
+  host: { class: 'block h-full' },
   imports: [HlmButtonImports, RouterLink],
   selector: 'app-status',
   templateUrl: './status.html',

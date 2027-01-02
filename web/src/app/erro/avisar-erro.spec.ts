@@ -6,6 +6,7 @@ import {
 } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from '../app';
 import { components, ErroType } from '../contrato/contrato.gen';
 import { avisarErro } from './avisar-erro';
@@ -17,7 +18,11 @@ describe('aviso de erro', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(withInterceptors([avisarErro])), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(withInterceptors([avisarErro])),
+        provideHttpClientTesting(),
+        provideRouter([]),
+      ],
     });
     tela = TestBed.createComponent(App);
   });

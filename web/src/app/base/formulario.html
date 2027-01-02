@@ -1,0 +1,135 @@
+<form
+  aria-labelledby="titulo-do-formulario"
+  class="p-4"
+  novalidate
+  [style.min-height.px]="edicao.alturaInicial()"
+  (submit)="$event.preventDefault(); salvar()"
+>
+  <div class="flex min-h-9 items-center justify-between gap-2">
+    <h2 class="text-lg font-semibold" id="titulo-do-formulario">
+      {{ item() ? definicao().editar : definicao().criar }}
+    </h2>
+    @if (itemId() !== undefined) {
+      <div class="flex gap-1">
+        @if (ativo() !== undefined) {
+          <app-acao
+            [icone]="ativo() ? Icone.inativar : Icone.reativar"
+            [nome]="ativo() ? 'Inativar' : 'Reativar'"
+            (acionada)="alternarAtivo()"
+          />
+        }
+        <app-acao
+          nome="Remover"
+          [icone]="Icone.remover"
+          (acionada)="confirmandoRemocao.set(true)"
+        />
+      </div>
+    }
+  </div>
+
+  <div class="my-4 grid gap-4 sm:grid-cols-2">
+    @for (campo of definicao().campos; track campo.chave) {
+      @let id = 'campo-' + campo.chave;
+      <div
+        class="grid content-start gap-1.5"
+        [class.sm:col-span-2]="campo.tipo === TipoDeCampo.textoLongo"
+      >
+        <label hlmLabel [for]="id">
+          {{ campo.rotulo }}
+          @if (!campo.obrigatorio) {
+            <span class="text-muted-foreground font-normal">({{ campo.dica ?? 'opcional' }})</span>
+          }
+        </label>
+        @switch (campo.tipo) {
+          @case (TipoDeCampo.textoLongo) {
+            <textarea
+              #longo
+              hlmTextarea
+              [attr.aria-required]="campo.obrigatorio"
+              [id]="id"
+              [value]="valores()[campo.chave]"
+              (input)="mudar(campo.chave, longo.value)"
+            ></textarea>
+          }
+          @case (TipoDeCampo.escolha) {
+            <select
+              #lista
+              hlmInput
+              [attr.aria-required]="campo.obrigatorio"
+              [id]="id"
+              (change)="mudar(campo.chave, lista.value)"
+            >
+              <option value="">{{ campo.obrigatorio ? 'Escolha' : 'Não informar' }}</option>
+              @for (opcao of opcoes(campo); track opcao.valor) {
+                <option [selected]="opcao.valor === valores()[campo.chave]" [value]="opcao.valor">
+                  {{ opcao.rotulo }}
+                </option>
+              }
+            </select>
+          }
+          @default {
+            <input
+              #curto
+              autocomplete="off"
+              hlmInput
+              [attr.aria-required]="campo.obrigatorio"
+              [id]="id"
+              [placeholder]="campo.tipo === TipoDeCampo.mes ? 'MM/AAAA' : ''"
+              [value]="valores()[campo.chave]"
+              (input)="mudar(campo.chave, curto.value)"
+            />
+          }
+        }
+      </div>
+    }
+  </div>
+
+  @if (erro()) {
+    <p
+      class="border-destructive text-destructive mb-4 rounded-md border px-3 py-2 text-sm"
+      role="alert"
+    >
+      {{ erro() }}
+    </p>
+  }
+
+  @if (edicao.espera()) {
+    <p class="mb-2" role="alert">Há mudanças não salvas.</p>
+    <div class="flex flex-wrap gap-2">
+      <button
+        appFocoAoSurgir
+        hlmBtn
+        type="button"
+        variant="destructive"
+        (click)="edicao.descartar()"
+      >
+        Descartar
+      </button>
+      <button hlmBtn type="button" variant="outline" (click)="edicao.continuar()">
+        Continuar editando
+      </button>
+    </div>
+  } @else if (confirmandoRemocao() && itemId(); as id) {
+    <p class="mb-2" role="alert">
+      Remover de vez?
+      @if (ressalvas() === 1) {
+        A ressalva deste item sai junto.
+      } @else if (ressalvas()) {
+        As {{ ressalvas() }} ressalvas deste item saem junto.
+      }
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <button appFocoAoSurgir hlmBtn type="button" variant="destructive" (click)="remover(id)">
+        Remover de vez
+      </button>
+      <button hlmBtn type="button" variant="outline" (click)="confirmandoRemocao.set(false)">
+        Manter
+      </button>
+    </div>
+  } @else {
+    <div class="flex flex-wrap gap-2">
+      <button hlmBtn type="submit" [disabled]="ocupado()">Salvar</button>
+      <button hlmBtn type="button" variant="outline" (click)="cancelar()">Cancelar</button>
+    </div>
+  }
+</form>
