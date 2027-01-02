@@ -1,0 +1,11 @@
+<header class="flex shrink-0 items-center gap-6 border-b px-6 py-3">
+  <a class="text-lg font-bold" routerLink="/">vagueiro</a>
+  <nav aria-label="Principal" class="flex gap-4">
+    <a ariaCurrentWhenActive="page" routerLink="/base" routerLinkActive="font-semibold">Base</a>
+    <a ariaCurrentWhenActive="page" routerLink="/status" routerLinkActive="font-semibold">Status</a>
+  </nav>
+</header>
+<div class="min-h-0 flex-1 overflow-y-auto">
+  <router-outlet />
+</div>
+<hlm-toaster />

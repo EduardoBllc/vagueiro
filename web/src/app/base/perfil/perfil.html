@@ -1,0 +1,35 @@
+<h1 class="mb-4 text-2xl font-semibold">Perfil</h1>
+
+@let perfilAtual = perfil();
+@if (edicao.aberta() === CHAVE) {
+  <app-formulario
+    class="border-foreground rounded-lg border"
+    [chave]="CHAVE"
+    [definicao]="PERFIL"
+    [item]="perfilAtual ?? undefined"
+  />
+} @else if (perfilAtual) {
+  <div class="flex items-start justify-between gap-2 rounded-lg border p-4" data-linha>
+    <dl class="grid min-w-0 gap-x-6 gap-y-2 sm:grid-cols-[auto_minmax(0,1fr)]">
+      @for (campo of preenchido(); track campo.rotulo) {
+        <dt class="text-muted-foreground">{{ campo.rotulo }}</dt>
+        <dd class="wrap-anywhere whitespace-pre-line" [class.text-muted-foreground]="!campo.valor">
+          {{ campo.valor || 'Não preenchido' }}
+        </dd>
+      }
+    </dl>
+    <app-editar rotulo="Editar perfil" [chave]="CHAVE" />
+  </div>
+} @else {
+  <p class="text-muted-foreground mb-3">
+    O perfil ainda não foi preenchido. Ele abre o currículo com o seu nome e contato.
+  </p>
+  <app-criar [chave]="CHAVE">Preencher perfil</app-criar>
+}
+
+@if (perfilAtual) {
+  <div class="pt-3">
+    <app-ressalvas [dono]="DONO" />
+    <app-criar variante="ghost" [chave]="CHAVE_DA_RESSALVA">+ Ressalva</app-criar>
+  </div>
+}
