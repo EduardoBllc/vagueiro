@@ -32,8 +32,12 @@ const (
 //go:embed migracoes/*.sql
 var migracoes embed.FS
 
-// ErrVinculo diz que a escrita deixaria um item ligado a outro que não existe.
-var ErrVinculo = errors.New("vínculo com um item que não existe")
+var (
+	// ErrVinculo diz que a escrita deixaria um item ligado a outro que não existe.
+	ErrVinculo = errors.New("vínculo com um item que não existe")
+	// ErrRepetido diz que já existe um item com o mesmo valor único.
+	ErrRepetido = errors.New("valor único repetido")
+)
 
 // Banco guarda a conexão compartilhada pelo app.
 type Banco struct {
@@ -89,10 +93,14 @@ func (b *Banco) Transacao(ctx context.Context, trabalho func(*consultas.Queries)
 	defer func() { _ = transacao.Rollback() }()
 
 	if err := trabalho(consultas.New(transacao)); err != nil {
-		if errors.Is(err, sqlite3.CONSTRAINT_FOREIGNKEY) {
+		switch {
+		case errors.Is(err, sqlite3.CONSTRAINT_FOREIGNKEY):
 			return errors.Join(ErrVinculo, err)
+		case errors.Is(err, sqlite3.CONSTRAINT_UNIQUE):
+			return errors.Join(ErrRepetido, err)
+		default:
+			return err
 		}
-		return err
 	}
 	if err := transacao.Commit(); err != nil {
 		return fmt.Errorf("gravar a transação: %w", err)

@@ -17,6 +17,16 @@ type Busca struct {
 	TerminadaEm *time.Time
 }
 
+type Curso struct {
+	ID           int64
+	Nome         string
+	Emissor      string
+	Data         *string
+	CargaHoraria *int64
+	Link         *string
+	Ativo        bool
+}
+
 type Experiencia struct {
 	ID         int64
 	Cargo      string
@@ -28,6 +38,24 @@ type Experiencia struct {
 	Modalidade *contrato.Modalidade
 	Local      *string
 	Ativo      bool
+}
+
+type Formacao struct {
+	ID          int64
+	Curso       string
+	Instituicao string
+	Situacao    contrato.SituacaoDaFormacao
+	Grau        *contrato.GrauDaFormacao
+	Inicio      string
+	Fim         *string
+	Ativo       bool
+}
+
+type Idioma struct {
+	ID    int64
+	Nome  string
+	Nivel contrato.NivelDeIdioma
+	Ativo bool
 }
 
 type Perfil struct {
@@ -62,4 +90,35 @@ type Realizacao struct {
 	ExperienciaID *int64
 	ProjetoID     *int64
 	Ativo         bool
+}
+
+type Ressalva struct {
+	ID            int64
+	Texto         string
+	SobrePerfil   bool
+	ExperienciaID *int64
+	ProjetoID     *int64
+	RealizacaoID  *int64
+	FormacaoID    *int64
+	CursoID       *int64
+	IdiomaID      *int64
+	TecnologiaID  *int64
+}
+
+type Tecnologia struct {
+	ID    int64
+	Nome  string
+	Nivel contrato.NivelDeTecnologia
+	Uso   contrato.UsoDeTecnologia
+	Ativo bool
+}
+
+type TecnologiaExperiencia struct {
+	TecnologiaID  int64
+	ExperienciaID int64
+}
+
+type TecnologiaProjeto struct {
+	TecnologiaID int64
+	ProjetoID    int64
 }

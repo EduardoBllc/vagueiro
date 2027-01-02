@@ -13,7 +13,8 @@ import (
 
 const (
 	detalheItemInexistente    = "Este item não existe mais na base."
-	detalheVinculoInexistente = "A experiência ou o projeto escolhido não existe mais na base."
+	detalheVinculoInexistente = "Um dos itens escolhidos para ligar não existe mais na base."
+	detalheNomeRepetido       = "Já existe um item com este nome na base, ativo ou inativo."
 	detalheItemComLigados     = "Há projetos ou realizações ligados a este item. Remova-os ou ligue-os a outro antes, ou inative este item."
 )
 
@@ -43,6 +44,9 @@ func gravarItem[P, L any](
 	linha, err := executar(ctx, dados, consulta, parametros)
 	if errors.Is(err, banco.ErrVinculo) {
 		return linha, recusa{http.StatusBadRequest, detalheVinculoInexistente}
+	}
+	if errors.Is(err, banco.ErrRepetido) {
+		return linha, recusa{http.StatusConflict, detalheNomeRepetido}
 	}
 	return linha, err
 }

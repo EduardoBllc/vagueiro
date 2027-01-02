@@ -153,6 +153,196 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/formacoes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista as formações, inclusive as inativas. */
+        get: operations["listarFormacoes"];
+        put?: never;
+        /** Cria uma formação. */
+        post: operations["criarFormacao"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/formacoes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Grava a formação inteira; com ativo, também inativa ou reativa. */
+        put: operations["editarFormacao"];
+        post?: never;
+        /** Remove a formação e as ressalvas dela (RN19). */
+        delete: operations["removerFormacao"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cursos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista os cursos, inclusive os inativos. */
+        get: operations["listarCursos"];
+        put?: never;
+        /** Cria um curso. */
+        post: operations["criarCurso"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cursos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Grava o curso inteiro; com ativo, também inativa ou reativa. */
+        put: operations["editarCurso"];
+        post?: never;
+        /** Remove o curso e as ressalvas dele (RN19). */
+        delete: operations["removerCurso"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/idiomas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista os idiomas, inclusive os inativos. */
+        get: operations["listarIdiomas"];
+        put?: never;
+        /** Cria um idioma. O nome não pode repetir o de outro, e a repetição responde 409. */
+        post: operations["criarIdioma"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/idiomas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Grava o idioma inteiro; com ativo, também inativa ou reativa. */
+        put: operations["editarIdioma"];
+        post?: never;
+        /** Remove o idioma e as ressalvas dele (RN19). */
+        delete: operations["removerIdioma"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tecnologias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista as tecnologias, inclusive as inativas. */
+        get: operations["listarTecnologias"];
+        put?: never;
+        /** Cria uma tecnologia. O nome não pode repetir o de outro, e a repetição responde 409. */
+        post: operations["criarTecnologia"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tecnologias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Grava a tecnologia inteira; com ativo, também inativa ou reativa. */
+        put: operations["editarTecnologia"];
+        post?: never;
+        /** Remove a tecnologia e as ressalvas dela (RN19). */
+        delete: operations["removerTecnologia"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ressalvas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista as ressalvas. */
+        get: operations["listarRessalvas"];
+        put?: never;
+        /** Cria uma ressalva. */
+        post: operations["criarRessalva"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ressalvas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Grava a ressalva inteira. */
+        put: operations["editarRessalva"];
+        post?: never;
+        /** Remove a ressalva. */
+        delete: operations["removerRessalva"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -238,6 +428,100 @@ export interface components {
             ativo?: boolean;
         };
         Realizacao: components["schemas"]["DadosDaRealizacao"] & {
+            /** Format: int64 */
+            id: number;
+        };
+        /** @enum {string} */
+        SituacaoDaFormacao: SituacaoDaFormacao;
+        /** @enum {string} */
+        GrauDaFormacao: GrauDaFormacao;
+        DadosDaFormacao: {
+            curso: string;
+            instituicao: string;
+            situacao: components["schemas"]["SituacaoDaFormacao"];
+            grau?: components["schemas"]["GrauDaFormacao"];
+            inicio: components["schemas"]["Mes"];
+            /** @description Na formação em andamento, a previsão. */
+            fim?: components["schemas"]["Mes"];
+            /** @description A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está. */
+            ativo?: boolean;
+        };
+        Formacao: components["schemas"]["DadosDaFormacao"] & {
+            /** Format: int64 */
+            id: number;
+        };
+        DadosDoCurso: {
+            nome: string;
+            emissor: string;
+            data?: components["schemas"]["Mes"];
+            /**
+             * Format: int64
+             * @description Em horas.
+             */
+            cargaHoraria?: number;
+            /** @description Endereço http ou https do certificado. */
+            link?: string;
+            /** @description A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está. */
+            ativo?: boolean;
+        };
+        Curso: components["schemas"]["DadosDoCurso"] & {
+            /** Format: int64 */
+            id: number;
+        };
+        /**
+         * @description Nível geral ou da escala europeia.
+         * @enum {string}
+         */
+        NivelDeIdioma: NivelDeIdioma;
+        DadosDoIdioma: {
+            nome: string;
+            nivel: components["schemas"]["NivelDeIdioma"];
+            /** @description A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está. */
+            ativo?: boolean;
+        };
+        Idioma: components["schemas"]["DadosDoIdioma"] & {
+            /** Format: int64 */
+            id: number;
+        };
+        /** @enum {string} */
+        NivelDeTecnologia: NivelDeTecnologia;
+        /** @enum {string} */
+        UsoDeTecnologia: UsoDeTecnologia;
+        DadosDaTecnologia: {
+            nome: string;
+            nivel: components["schemas"]["NivelDeTecnologia"];
+            uso: components["schemas"]["UsoDeTecnologia"];
+            /** @description As experiências em que foi usada. */
+            experiencias: number[];
+            /** @description Os projetos em que foi usada. */
+            projetos: number[];
+            /** @description A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está. */
+            ativo?: boolean;
+        };
+        Tecnologia: components["schemas"]["DadosDaTecnologia"] & {
+            /** Format: int64 */
+            id: number;
+        };
+        /** @description Sobre um item só, pelo id dele ou por sobrePerfil. Sem nenhum, vale para a base inteira. */
+        DadosDaRessalva: {
+            texto: string;
+            sobrePerfil?: boolean;
+            /** Format: int64 */
+            experienciaId?: number;
+            /** Format: int64 */
+            projetoId?: number;
+            /** Format: int64 */
+            realizacaoId?: number;
+            /** Format: int64 */
+            formacaoId?: number;
+            /** Format: int64 */
+            cursoId?: number;
+            /** Format: int64 */
+            idiomaId?: number;
+            /** Format: int64 */
+            tecnologiaId?: number;
+        };
+        Ressalva: components["schemas"]["DadosDaRessalva"] & {
             /** Format: int64 */
             id: number;
         };
@@ -620,6 +904,490 @@ export interface operations {
             default: components["responses"]["Erro"];
         };
     };
+    listarFormacoes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description As formações. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Formacao"][];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    criarFormacao: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaFormacao"];
+            };
+        };
+        responses: {
+            /** @description A formação criada. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Formacao"];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    editarFormacao: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaFormacao"];
+            };
+        };
+        responses: {
+            /** @description A formação gravada. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Formacao"];
+                };
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    removerFormacao: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A formação foi removida. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    listarCursos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Os cursos. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Curso"][];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    criarCurso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDoCurso"];
+            };
+        };
+        responses: {
+            /** @description O curso criado. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Curso"];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    editarCurso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDoCurso"];
+            };
+        };
+        responses: {
+            /** @description O curso gravado. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Curso"];
+                };
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    removerCurso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description O curso foi removido. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    listarIdiomas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Os idiomas. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Idioma"][];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    criarIdioma: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDoIdioma"];
+            };
+        };
+        responses: {
+            /** @description O idioma criado. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Idioma"];
+                };
+            };
+            409: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    editarIdioma: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDoIdioma"];
+            };
+        };
+        responses: {
+            /** @description O idioma gravado. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Idioma"];
+                };
+            };
+            404: components["responses"]["Erro"];
+            409: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    removerIdioma: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description O idioma foi removido. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    listarTecnologias: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description As tecnologias. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Tecnologia"][];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    criarTecnologia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaTecnologia"];
+            };
+        };
+        responses: {
+            /** @description A tecnologia criada. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Tecnologia"];
+                };
+            };
+            409: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    editarTecnologia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaTecnologia"];
+            };
+        };
+        responses: {
+            /** @description A tecnologia gravada. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Tecnologia"];
+                };
+            };
+            404: components["responses"]["Erro"];
+            409: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    removerTecnologia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A tecnologia foi removida. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    listarRessalvas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description As ressalvas. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ressalva"][];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    criarRessalva: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaRessalva"];
+            };
+        };
+        responses: {
+            /** @description A ressalva criada. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ressalva"];
+                };
+            };
+            default: components["responses"]["Erro"];
+        };
+    };
+    editarRessalva: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DadosDaRessalva"];
+            };
+        };
+        responses: {
+            /** @description A ressalva gravada. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ressalva"];
+                };
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
+    removerRessalva: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A ressalva foi removida. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Erro"];
+            default: components["responses"]["Erro"];
+        };
+    };
 }
 export enum ErroType {
     about_blank = "about:blank"
@@ -639,4 +1407,42 @@ export enum Modalidade {
     remoto = "remoto",
     hibrido = "hibrido",
     presencial = "presencial"
+}
+export enum SituacaoDaFormacao {
+    em_andamento = "em_andamento",
+    concluida = "concluida",
+    interrompida = "interrompida"
+}
+export enum GrauDaFormacao {
+    tecnico = "tecnico",
+    tecnologo = "tecnologo",
+    bacharelado = "bacharelado",
+    licenciatura = "licenciatura",
+    especializacao = "especializacao",
+    mestrado = "mestrado",
+    doutorado = "doutorado"
+}
+export enum NivelDeIdioma {
+    basico = "basico",
+    intermediario = "intermediario",
+    avancado = "avancado",
+    fluente = "fluente",
+    nativo = "nativo",
+    a1 = "a1",
+    a2 = "a2",
+    b1 = "b1",
+    b2 = "b2",
+    c1 = "c1",
+    c2 = "c2"
+}
+export enum NivelDeTecnologia {
+    basico = "basico",
+    intermediario = "intermediario",
+    avancado = "avancado"
+}
+export enum UsoDeTecnologia {
+    profissional = "profissional",
+    pessoal = "pessoal",
+    estudo = "estudo",
+    nao_declarar = "nao_declarar"
 }

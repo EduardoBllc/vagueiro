@@ -29,6 +29,39 @@ func (e ErroType) Valid() bool {
 	}
 }
 
+// Defines values for GrauDaFormacao.
+const (
+	GrauDaFormacaoBacharelado    GrauDaFormacao = "bacharelado"
+	GrauDaFormacaoDoutorado      GrauDaFormacao = "doutorado"
+	GrauDaFormacaoEspecializacao GrauDaFormacao = "especializacao"
+	GrauDaFormacaoLicenciatura   GrauDaFormacao = "licenciatura"
+	GrauDaFormacaoMestrado       GrauDaFormacao = "mestrado"
+	GrauDaFormacaoTecnico        GrauDaFormacao = "tecnico"
+	GrauDaFormacaoTecnologo      GrauDaFormacao = "tecnologo"
+)
+
+// Valid indicates whether the value is a known member of the GrauDaFormacao enum.
+func (e GrauDaFormacao) Valid() bool {
+	switch e {
+	case GrauDaFormacaoBacharelado:
+		return true
+	case GrauDaFormacaoDoutorado:
+		return true
+	case GrauDaFormacaoEspecializacao:
+		return true
+	case GrauDaFormacaoLicenciatura:
+		return true
+	case GrauDaFormacaoMestrado:
+		return true
+	case GrauDaFormacaoTecnico:
+		return true
+	case GrauDaFormacaoTecnologo:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Modalidade.
 const (
 	ModalidadeHibrido    Modalidade = "hibrido"
@@ -50,6 +83,72 @@ func (e Modalidade) Valid() bool {
 	}
 }
 
+// Defines values for NivelDeIdioma.
+const (
+	NivelDeIdiomaA1            NivelDeIdioma = "a1"
+	NivelDeIdiomaA2            NivelDeIdioma = "a2"
+	NivelDeIdiomaAvancado      NivelDeIdioma = "avancado"
+	NivelDeIdiomaB1            NivelDeIdioma = "b1"
+	NivelDeIdiomaB2            NivelDeIdioma = "b2"
+	NivelDeIdiomaBasico        NivelDeIdioma = "basico"
+	NivelDeIdiomaC1            NivelDeIdioma = "c1"
+	NivelDeIdiomaC2            NivelDeIdioma = "c2"
+	NivelDeIdiomaFluente       NivelDeIdioma = "fluente"
+	NivelDeIdiomaIntermediario NivelDeIdioma = "intermediario"
+	NivelDeIdiomaNativo        NivelDeIdioma = "nativo"
+)
+
+// Valid indicates whether the value is a known member of the NivelDeIdioma enum.
+func (e NivelDeIdioma) Valid() bool {
+	switch e {
+	case NivelDeIdiomaA1:
+		return true
+	case NivelDeIdiomaA2:
+		return true
+	case NivelDeIdiomaAvancado:
+		return true
+	case NivelDeIdiomaB1:
+		return true
+	case NivelDeIdiomaB2:
+		return true
+	case NivelDeIdiomaBasico:
+		return true
+	case NivelDeIdiomaC1:
+		return true
+	case NivelDeIdiomaC2:
+		return true
+	case NivelDeIdiomaFluente:
+		return true
+	case NivelDeIdiomaIntermediario:
+		return true
+	case NivelDeIdiomaNativo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NivelDeTecnologia.
+const (
+	NivelDeTecnologiaAvancado      NivelDeTecnologia = "avancado"
+	NivelDeTecnologiaBasico        NivelDeTecnologia = "basico"
+	NivelDeTecnologiaIntermediario NivelDeTecnologia = "intermediario"
+)
+
+// Valid indicates whether the value is a known member of the NivelDeTecnologia enum.
+func (e NivelDeTecnologia) Valid() bool {
+	switch e {
+	case NivelDeTecnologiaAvancado:
+		return true
+	case NivelDeTecnologiaBasico:
+		return true
+	case NivelDeTecnologiaIntermediario:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SaudeStatus.
 const (
 	SaudeStatusOk SaudeStatus = "ok"
@@ -59,6 +158,27 @@ const (
 func (e SaudeStatus) Valid() bool {
 	switch e {
 	case SaudeStatusOk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SituacaoDaFormacao.
+const (
+	SituacaoDaFormacaoConcluida    SituacaoDaFormacao = "concluida"
+	SituacaoDaFormacaoEmAndamento  SituacaoDaFormacao = "em_andamento"
+	SituacaoDaFormacaoInterrompida SituacaoDaFormacao = "interrompida"
+)
+
+// Valid indicates whether the value is a known member of the SituacaoDaFormacao enum.
+func (e SituacaoDaFormacao) Valid() bool {
+	switch e {
+	case SituacaoDaFormacaoConcluida:
+		return true
+	case SituacaoDaFormacaoEmAndamento:
+		return true
+	case SituacaoDaFormacaoInterrompida:
 		return true
 	default:
 		return false
@@ -95,6 +215,48 @@ func (e TipoDeContrato) Valid() bool {
 	}
 }
 
+// Defines values for UsoDeTecnologia.
+const (
+	UsoDeTecnologiaEstudo       UsoDeTecnologia = "estudo"
+	UsoDeTecnologiaNaoDeclarar  UsoDeTecnologia = "nao_declarar"
+	UsoDeTecnologiaPessoal      UsoDeTecnologia = "pessoal"
+	UsoDeTecnologiaProfissional UsoDeTecnologia = "profissional"
+)
+
+// Valid indicates whether the value is a known member of the UsoDeTecnologia enum.
+func (e UsoDeTecnologia) Valid() bool {
+	switch e {
+	case UsoDeTecnologiaEstudo:
+		return true
+	case UsoDeTecnologiaNaoDeclarar:
+		return true
+	case UsoDeTecnologiaPessoal:
+		return true
+	case UsoDeTecnologiaProfissional:
+		return true
+	default:
+		return false
+	}
+}
+
+// Curso defines model for Curso.
+type Curso struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo bool `json:"ativo"`
+
+	// CargaHoraria Em horas.
+	CargaHoraria *int64 `json:"cargaHoraria,omitempty"`
+
+	// Data Ano e mês, como em 2026-03.
+	Data    *Mes   `json:"data,omitempty"`
+	Emissor string `json:"emissor"`
+	Id      int64  `json:"id"`
+
+	// Link Endereço http ou https do certificado.
+	Link *string `json:"link,omitempty"`
+	Nome string  `json:"nome"`
+}
+
 // DadosDaExperiencia defines model for DadosDaExperiencia.
 type DadosDaExperiencia struct {
 	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
@@ -113,6 +275,22 @@ type DadosDaExperiencia struct {
 	Modalidade *Modalidade `json:"modalidade,omitempty"`
 }
 
+// DadosDaFormacao defines model for DadosDaFormacao.
+type DadosDaFormacao struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo *bool  `json:"ativo,omitempty"`
+	Curso string `json:"curso"`
+
+	// Fim Na formação em andamento, a previsão.
+	Fim  *Mes            `json:"fim,omitempty"`
+	Grau *GrauDaFormacao `json:"grau,omitempty"`
+
+	// Inicio Ano e mês, como em 2026-03.
+	Inicio      Mes                `json:"inicio"`
+	Instituicao string             `json:"instituicao"`
+	Situacao    SituacaoDaFormacao `json:"situacao"`
+}
+
 // DadosDaRealizacao Ligada a uma experiência ou a um projeto, nunca aos dois.
 type DadosDaRealizacao struct {
 	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
@@ -120,6 +298,61 @@ type DadosDaRealizacao struct {
 	ExperienciaId *int64 `json:"experienciaId,omitempty"`
 	ProjetoId     *int64 `json:"projetoId,omitempty"`
 	Texto         string `json:"texto"`
+}
+
+// DadosDaRessalva Sobre um item só, pelo id dele ou por sobrePerfil. Sem nenhum, vale para a base inteira.
+type DadosDaRessalva struct {
+	CursoId       *int64 `json:"cursoId,omitempty"`
+	ExperienciaId *int64 `json:"experienciaId,omitempty"`
+	FormacaoId    *int64 `json:"formacaoId,omitempty"`
+	IdiomaId      *int64 `json:"idiomaId,omitempty"`
+	ProjetoId     *int64 `json:"projetoId,omitempty"`
+	RealizacaoId  *int64 `json:"realizacaoId,omitempty"`
+	SobrePerfil   *bool  `json:"sobrePerfil,omitempty"`
+	TecnologiaId  *int64 `json:"tecnologiaId,omitempty"`
+	Texto         string `json:"texto"`
+}
+
+// DadosDaTecnologia defines model for DadosDaTecnologia.
+type DadosDaTecnologia struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo *bool `json:"ativo,omitempty"`
+
+	// Experiencias As experiências em que foi usada.
+	Experiencias []int64           `json:"experiencias"`
+	Nivel        NivelDeTecnologia `json:"nivel"`
+	Nome         string            `json:"nome"`
+
+	// Projetos Os projetos em que foi usada.
+	Projetos []int64         `json:"projetos"`
+	Uso      UsoDeTecnologia `json:"uso"`
+}
+
+// DadosDoCurso defines model for DadosDoCurso.
+type DadosDoCurso struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo *bool `json:"ativo,omitempty"`
+
+	// CargaHoraria Em horas.
+	CargaHoraria *int64 `json:"cargaHoraria,omitempty"`
+
+	// Data Ano e mês, como em 2026-03.
+	Data    *Mes   `json:"data,omitempty"`
+	Emissor string `json:"emissor"`
+
+	// Link Endereço http ou https do certificado.
+	Link *string `json:"link,omitempty"`
+	Nome string  `json:"nome"`
+}
+
+// DadosDoIdioma defines model for DadosDoIdioma.
+type DadosDoIdioma struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo *bool `json:"ativo,omitempty"`
+
+	// Nivel Nível geral ou da escala europeia.
+	Nivel NivelDeIdioma `json:"nivel"`
+	Nome  string        `json:"nome"`
 }
 
 // DadosDoProjeto defines model for DadosDoProjeto.
@@ -177,11 +410,48 @@ type Experiencia struct {
 	Modalidade *Modalidade `json:"modalidade,omitempty"`
 }
 
+// Formacao defines model for Formacao.
+type Formacao struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo bool   `json:"ativo"`
+	Curso string `json:"curso"`
+
+	// Fim Na formação em andamento, a previsão.
+	Fim  *Mes            `json:"fim,omitempty"`
+	Grau *GrauDaFormacao `json:"grau,omitempty"`
+	Id   int64           `json:"id"`
+
+	// Inicio Ano e mês, como em 2026-03.
+	Inicio      Mes                `json:"inicio"`
+	Instituicao string             `json:"instituicao"`
+	Situacao    SituacaoDaFormacao `json:"situacao"`
+}
+
+// GrauDaFormacao defines model for GrauDaFormacao.
+type GrauDaFormacao string
+
+// Idioma defines model for Idioma.
+type Idioma struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo bool  `json:"ativo"`
+	Id    int64 `json:"id"`
+
+	// Nivel Nível geral ou da escala europeia.
+	Nivel NivelDeIdioma `json:"nivel"`
+	Nome  string        `json:"nome"`
+}
+
 // Mes Ano e mês, como em 2026-03.
 type Mes = string
 
 // Modalidade defines model for Modalidade.
 type Modalidade string
+
+// NivelDeIdioma Nível geral ou da escala europeia.
+type NivelDeIdioma string
+
+// NivelDeTecnologia defines model for NivelDeTecnologia.
+type NivelDeTecnologia string
 
 // Perfil defines model for Perfil.
 type Perfil struct {
@@ -231,6 +501,20 @@ type Realizacao struct {
 	Texto         string `json:"texto"`
 }
 
+// Ressalva defines model for Ressalva.
+type Ressalva struct {
+	CursoId       *int64 `json:"cursoId,omitempty"`
+	ExperienciaId *int64 `json:"experienciaId,omitempty"`
+	FormacaoId    *int64 `json:"formacaoId,omitempty"`
+	Id            int64  `json:"id"`
+	IdiomaId      *int64 `json:"idiomaId,omitempty"`
+	ProjetoId     *int64 `json:"projetoId,omitempty"`
+	RealizacaoId  *int64 `json:"realizacaoId,omitempty"`
+	SobrePerfil   bool   `json:"sobrePerfil"`
+	TecnologiaId  *int64 `json:"tecnologiaId,omitempty"`
+	Texto         string `json:"texto"`
+}
+
 // Saude defines model for Saude.
 type Saude struct {
 	Status SaudeStatus `json:"status"`
@@ -239,17 +523,57 @@ type Saude struct {
 // SaudeStatus defines model for Saude.Status.
 type SaudeStatus string
 
+// SituacaoDaFormacao defines model for SituacaoDaFormacao.
+type SituacaoDaFormacao string
+
+// Tecnologia defines model for Tecnologia.
+type Tecnologia struct {
+	// Ativo A análise e o currículo ignoram o item inativo (RN18). Sem este campo, o item novo nasce ativo e o editado fica como está.
+	Ativo bool `json:"ativo"`
+
+	// Experiencias As experiências em que foi usada.
+	Experiencias []int64           `json:"experiencias"`
+	Id           int64             `json:"id"`
+	Nivel        NivelDeTecnologia `json:"nivel"`
+	Nome         string            `json:"nome"`
+
+	// Projetos Os projetos em que foi usada.
+	Projetos []int64         `json:"projetos"`
+	Uso      UsoDeTecnologia `json:"uso"`
+}
+
 // TipoDeContrato defines model for TipoDeContrato.
 type TipoDeContrato string
 
+// UsoDeTecnologia defines model for UsoDeTecnologia.
+type UsoDeTecnologia string
+
 // Id defines model for Id.
 type Id = int64
+
+// CriarCursoJSONRequestBody defines body for CriarCurso for application/json ContentType.
+type CriarCursoJSONRequestBody = DadosDoCurso
+
+// EditarCursoJSONRequestBody defines body for EditarCurso for application/json ContentType.
+type EditarCursoJSONRequestBody = DadosDoCurso
 
 // CriarExperienciaJSONRequestBody defines body for CriarExperiencia for application/json ContentType.
 type CriarExperienciaJSONRequestBody = DadosDaExperiencia
 
 // EditarExperienciaJSONRequestBody defines body for EditarExperiencia for application/json ContentType.
 type EditarExperienciaJSONRequestBody = DadosDaExperiencia
+
+// CriarFormacaoJSONRequestBody defines body for CriarFormacao for application/json ContentType.
+type CriarFormacaoJSONRequestBody = DadosDaFormacao
+
+// EditarFormacaoJSONRequestBody defines body for EditarFormacao for application/json ContentType.
+type EditarFormacaoJSONRequestBody = DadosDaFormacao
+
+// CriarIdiomaJSONRequestBody defines body for CriarIdioma for application/json ContentType.
+type CriarIdiomaJSONRequestBody = DadosDoIdioma
+
+// EditarIdiomaJSONRequestBody defines body for EditarIdioma for application/json ContentType.
+type EditarIdiomaJSONRequestBody = DadosDoIdioma
 
 // GravarPerfilJSONRequestBody defines body for GravarPerfil for application/json ContentType.
 type GravarPerfilJSONRequestBody = Perfil
@@ -266,8 +590,32 @@ type CriarRealizacaoJSONRequestBody = DadosDaRealizacao
 // EditarRealizacaoJSONRequestBody defines body for EditarRealizacao for application/json ContentType.
 type EditarRealizacaoJSONRequestBody = DadosDaRealizacao
 
+// CriarRessalvaJSONRequestBody defines body for CriarRessalva for application/json ContentType.
+type CriarRessalvaJSONRequestBody = DadosDaRessalva
+
+// EditarRessalvaJSONRequestBody defines body for EditarRessalva for application/json ContentType.
+type EditarRessalvaJSONRequestBody = DadosDaRessalva
+
+// CriarTecnologiaJSONRequestBody defines body for CriarTecnologia for application/json ContentType.
+type CriarTecnologiaJSONRequestBody = DadosDaTecnologia
+
+// EditarTecnologiaJSONRequestBody defines body for EditarTecnologia for application/json ContentType.
+type EditarTecnologiaJSONRequestBody = DadosDaTecnologia
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// ListarCursos Lista os cursos, inclusive os inativos.
+	// (GET /api/cursos)
+	ListarCursos(w http.ResponseWriter, r *http.Request)
+	// CriarCurso Cria um curso.
+	// (POST /api/cursos)
+	CriarCurso(w http.ResponseWriter, r *http.Request)
+	// RemoverCurso Remove o curso e as ressalvas dele (RN19).
+	// (DELETE /api/cursos/{id})
+	RemoverCurso(w http.ResponseWriter, r *http.Request, id Id)
+	// EditarCurso Grava o curso inteiro; com ativo, também inativa ou reativa.
+	// (PUT /api/cursos/{id})
+	EditarCurso(w http.ResponseWriter, r *http.Request, id Id)
 	// ListarExperiencias Lista as experiências, inclusive as inativas.
 	// (GET /api/experiencias)
 	ListarExperiencias(w http.ResponseWriter, r *http.Request)
@@ -280,9 +628,33 @@ type ServerInterface interface {
 	// EditarExperiencia Grava a experiência inteira; com ativo, também inativa ou reativa.
 	// (PUT /api/experiencias/{id})
 	EditarExperiencia(w http.ResponseWriter, r *http.Request, id Id)
+	// ListarFormacoes Lista as formações, inclusive as inativas.
+	// (GET /api/formacoes)
+	ListarFormacoes(w http.ResponseWriter, r *http.Request)
+	// CriarFormacao Cria uma formação.
+	// (POST /api/formacoes)
+	CriarFormacao(w http.ResponseWriter, r *http.Request)
+	// RemoverFormacao Remove a formação e as ressalvas dela (RN19).
+	// (DELETE /api/formacoes/{id})
+	RemoverFormacao(w http.ResponseWriter, r *http.Request, id Id)
+	// EditarFormacao Grava a formação inteira; com ativo, também inativa ou reativa.
+	// (PUT /api/formacoes/{id})
+	EditarFormacao(w http.ResponseWriter, r *http.Request, id Id)
 	// ConsultarSaude Diz se a api e o banco estão no ar.
 	// (GET /api/health)
 	ConsultarSaude(w http.ResponseWriter, r *http.Request)
+	// ListarIdiomas Lista os idiomas, inclusive os inativos.
+	// (GET /api/idiomas)
+	ListarIdiomas(w http.ResponseWriter, r *http.Request)
+	// CriarIdioma Cria um idioma. O nome não pode repetir o de outro, e a repetição responde 409.
+	// (POST /api/idiomas)
+	CriarIdioma(w http.ResponseWriter, r *http.Request)
+	// RemoverIdioma Remove o idioma e as ressalvas dele (RN19).
+	// (DELETE /api/idiomas/{id})
+	RemoverIdioma(w http.ResponseWriter, r *http.Request, id Id)
+	// EditarIdioma Grava o idioma inteiro; com ativo, também inativa ou reativa.
+	// (PUT /api/idiomas/{id})
+	EditarIdioma(w http.ResponseWriter, r *http.Request, id Id)
 	// ConsultarPerfil Devolve o perfil da pessoa, ou 404 se ela ainda não o preencheu.
 	// (GET /api/perfil)
 	ConsultarPerfil(w http.ResponseWriter, r *http.Request)
@@ -313,6 +685,30 @@ type ServerInterface interface {
 	// EditarRealizacao Grava a realização inteira; com ativo, também inativa ou reativa.
 	// (PUT /api/realizacoes/{id})
 	EditarRealizacao(w http.ResponseWriter, r *http.Request, id Id)
+	// ListarRessalvas Lista as ressalvas.
+	// (GET /api/ressalvas)
+	ListarRessalvas(w http.ResponseWriter, r *http.Request)
+	// CriarRessalva Cria uma ressalva.
+	// (POST /api/ressalvas)
+	CriarRessalva(w http.ResponseWriter, r *http.Request)
+	// RemoverRessalva Remove a ressalva.
+	// (DELETE /api/ressalvas/{id})
+	RemoverRessalva(w http.ResponseWriter, r *http.Request, id Id)
+	// EditarRessalva Grava a ressalva inteira.
+	// (PUT /api/ressalvas/{id})
+	EditarRessalva(w http.ResponseWriter, r *http.Request, id Id)
+	// ListarTecnologias Lista as tecnologias, inclusive as inativas.
+	// (GET /api/tecnologias)
+	ListarTecnologias(w http.ResponseWriter, r *http.Request)
+	// CriarTecnologia Cria uma tecnologia. O nome não pode repetir o de outro, e a repetição responde 409.
+	// (POST /api/tecnologias)
+	CriarTecnologia(w http.ResponseWriter, r *http.Request)
+	// RemoverTecnologia Remove a tecnologia e as ressalvas dela (RN19).
+	// (DELETE /api/tecnologias/{id})
+	RemoverTecnologia(w http.ResponseWriter, r *http.Request, id Id)
+	// EditarTecnologia Grava a tecnologia inteira; com ativo, também inativa ou reativa.
+	// (PUT /api/tecnologias/{id})
+	EditarTecnologia(w http.ResponseWriter, r *http.Request, id Id)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -323,6 +719,86 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// ListarCursos operation middleware
+func (siw *ServerInterfaceWrapper) ListarCursos(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListarCursos(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CriarCurso operation middleware
+func (siw *ServerInterfaceWrapper) CriarCurso(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CriarCurso(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RemoverCurso operation middleware
+func (siw *ServerInterfaceWrapper) RemoverCurso(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RemoverCurso(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EditarCurso operation middleware
+func (siw *ServerInterfaceWrapper) EditarCurso(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EditarCurso(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // ListarExperiencias operation middleware
 func (siw *ServerInterfaceWrapper) ListarExperiencias(w http.ResponseWriter, r *http.Request) {
@@ -404,11 +880,171 @@ func (siw *ServerInterfaceWrapper) EditarExperiencia(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// ListarFormacoes operation middleware
+func (siw *ServerInterfaceWrapper) ListarFormacoes(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListarFormacoes(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CriarFormacao operation middleware
+func (siw *ServerInterfaceWrapper) CriarFormacao(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CriarFormacao(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RemoverFormacao operation middleware
+func (siw *ServerInterfaceWrapper) RemoverFormacao(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RemoverFormacao(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EditarFormacao operation middleware
+func (siw *ServerInterfaceWrapper) EditarFormacao(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EditarFormacao(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ConsultarSaude operation middleware
 func (siw *ServerInterfaceWrapper) ConsultarSaude(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ConsultarSaude(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListarIdiomas operation middleware
+func (siw *ServerInterfaceWrapper) ListarIdiomas(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListarIdiomas(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CriarIdioma operation middleware
+func (siw *ServerInterfaceWrapper) CriarIdioma(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CriarIdioma(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RemoverIdioma operation middleware
+func (siw *ServerInterfaceWrapper) RemoverIdioma(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RemoverIdioma(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EditarIdioma operation middleware
+func (siw *ServerInterfaceWrapper) EditarIdioma(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EditarIdioma(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -606,6 +1242,166 @@ func (siw *ServerInterfaceWrapper) EditarRealizacao(w http.ResponseWriter, r *ht
 	handler.ServeHTTP(w, r)
 }
 
+// ListarRessalvas operation middleware
+func (siw *ServerInterfaceWrapper) ListarRessalvas(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListarRessalvas(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CriarRessalva operation middleware
+func (siw *ServerInterfaceWrapper) CriarRessalva(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CriarRessalva(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RemoverRessalva operation middleware
+func (siw *ServerInterfaceWrapper) RemoverRessalva(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RemoverRessalva(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EditarRessalva operation middleware
+func (siw *ServerInterfaceWrapper) EditarRessalva(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EditarRessalva(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListarTecnologias operation middleware
+func (siw *ServerInterfaceWrapper) ListarTecnologias(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListarTecnologias(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CriarTecnologia operation middleware
+func (siw *ServerInterfaceWrapper) CriarTecnologia(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CriarTecnologia(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RemoverTecnologia operation middleware
+func (siw *ServerInterfaceWrapper) RemoverTecnologia(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RemoverTecnologia(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EditarTecnologia operation middleware
+func (siw *ServerInterfaceWrapper) EditarTecnologia(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EditarTecnologia(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 type UnescapedCookieParamError struct {
 	ParamName string
 	Err       error
@@ -741,11 +1537,213 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/realizacoes", wrapper.CriarRealizacao)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/realizacoes/{id}", wrapper.RemoverRealizacao)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/realizacoes/{id}", wrapper.EditarRealizacao)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/formacoes", wrapper.ListarFormacoes)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/formacoes", wrapper.CriarFormacao)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/formacoes/{id}", wrapper.RemoverFormacao)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/formacoes/{id}", wrapper.EditarFormacao)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/cursos", wrapper.ListarCursos)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/cursos", wrapper.CriarCurso)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/cursos/{id}", wrapper.RemoverCurso)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/cursos/{id}", wrapper.EditarCurso)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/idiomas", wrapper.ListarIdiomas)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/idiomas", wrapper.CriarIdioma)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/idiomas/{id}", wrapper.RemoverIdioma)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/idiomas/{id}", wrapper.EditarIdioma)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/tecnologias", wrapper.ListarTecnologias)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/tecnologias", wrapper.CriarTecnologia)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/tecnologias/{id}", wrapper.RemoverTecnologia)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/tecnologias/{id}", wrapper.EditarTecnologia)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/ressalvas", wrapper.ListarRessalvas)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/ressalvas", wrapper.CriarRessalva)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/ressalvas/{id}", wrapper.RemoverRessalva)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/ressalvas/{id}", wrapper.EditarRessalva)
 
 	return m
 }
 
 type ErroApplicationProblemPlusJSONResponse Erro
+
+type ListarCursosRequestObject struct {
+}
+
+type ListarCursosResponseObject interface {
+	VisitListarCursosResponse(w http.ResponseWriter) error
+}
+
+type ListarCursos200JSONResponse []Curso
+
+func (response ListarCursos200JSONResponse) VisitListarCursosResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarCursosdefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ListarCursosdefaultApplicationProblemPlusJSONResponse) VisitListarCursosResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarCursoRequestObject struct {
+	Body *CriarCursoJSONRequestBody
+}
+
+type CriarCursoResponseObject interface {
+	VisitCriarCursoResponse(w http.ResponseWriter) error
+}
+
+type CriarCurso201JSONResponse Curso
+
+func (response CriarCurso201JSONResponse) VisitCriarCursoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarCursodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response CriarCursodefaultApplicationProblemPlusJSONResponse) VisitCriarCursoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverCursoRequestObject struct {
+	Id Id `json:"id"`
+}
+
+type RemoverCursoResponseObject interface {
+	VisitRemoverCursoResponse(w http.ResponseWriter) error
+}
+
+type RemoverCurso204Response struct {
+}
+
+func (response RemoverCurso204Response) VisitRemoverCursoResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RemoverCurso404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response RemoverCurso404ApplicationProblemPlusJSONResponse) VisitRemoverCursoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverCursodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response RemoverCursodefaultApplicationProblemPlusJSONResponse) VisitRemoverCursoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarCursoRequestObject struct {
+	Id   Id `json:"id"`
+	Body *EditarCursoJSONRequestBody
+}
+
+type EditarCursoResponseObject interface {
+	VisitEditarCursoResponse(w http.ResponseWriter) error
+}
+
+type EditarCurso200JSONResponse Curso
+
+func (response EditarCurso200JSONResponse) VisitEditarCursoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarCurso404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response EditarCurso404ApplicationProblemPlusJSONResponse) VisitEditarCursoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarCursodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response EditarCursodefaultApplicationProblemPlusJSONResponse) VisitEditarCursoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
 
 type ListarExperienciasRequestObject struct {
 }
@@ -943,6 +1941,188 @@ func (response EditarExperienciadefaultApplicationProblemPlusJSONResponse) Visit
 	return err
 }
 
+type ListarFormacoesRequestObject struct {
+}
+
+type ListarFormacoesResponseObject interface {
+	VisitListarFormacoesResponse(w http.ResponseWriter) error
+}
+
+type ListarFormacoes200JSONResponse []Formacao
+
+func (response ListarFormacoes200JSONResponse) VisitListarFormacoesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarFormacoesdefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ListarFormacoesdefaultApplicationProblemPlusJSONResponse) VisitListarFormacoesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarFormacaoRequestObject struct {
+	Body *CriarFormacaoJSONRequestBody
+}
+
+type CriarFormacaoResponseObject interface {
+	VisitCriarFormacaoResponse(w http.ResponseWriter) error
+}
+
+type CriarFormacao201JSONResponse Formacao
+
+func (response CriarFormacao201JSONResponse) VisitCriarFormacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarFormacaodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response CriarFormacaodefaultApplicationProblemPlusJSONResponse) VisitCriarFormacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverFormacaoRequestObject struct {
+	Id Id `json:"id"`
+}
+
+type RemoverFormacaoResponseObject interface {
+	VisitRemoverFormacaoResponse(w http.ResponseWriter) error
+}
+
+type RemoverFormacao204Response struct {
+}
+
+func (response RemoverFormacao204Response) VisitRemoverFormacaoResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RemoverFormacao404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response RemoverFormacao404ApplicationProblemPlusJSONResponse) VisitRemoverFormacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverFormacaodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response RemoverFormacaodefaultApplicationProblemPlusJSONResponse) VisitRemoverFormacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarFormacaoRequestObject struct {
+	Id   Id `json:"id"`
+	Body *EditarFormacaoJSONRequestBody
+}
+
+type EditarFormacaoResponseObject interface {
+	VisitEditarFormacaoResponse(w http.ResponseWriter) error
+}
+
+type EditarFormacao200JSONResponse Formacao
+
+func (response EditarFormacao200JSONResponse) VisitEditarFormacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarFormacao404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response EditarFormacao404ApplicationProblemPlusJSONResponse) VisitEditarFormacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarFormacaodefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response EditarFormacaodefaultApplicationProblemPlusJSONResponse) VisitEditarFormacaoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ConsultarSaudeRequestObject struct {
 }
 
@@ -986,6 +2166,218 @@ type ConsultarSaudedefaultApplicationProblemPlusJSONResponse struct {
 }
 
 func (response ConsultarSaudedefaultApplicationProblemPlusJSONResponse) VisitConsultarSaudeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarIdiomasRequestObject struct {
+}
+
+type ListarIdiomasResponseObject interface {
+	VisitListarIdiomasResponse(w http.ResponseWriter) error
+}
+
+type ListarIdiomas200JSONResponse []Idioma
+
+func (response ListarIdiomas200JSONResponse) VisitListarIdiomasResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarIdiomasdefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ListarIdiomasdefaultApplicationProblemPlusJSONResponse) VisitListarIdiomasResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarIdiomaRequestObject struct {
+	Body *CriarIdiomaJSONRequestBody
+}
+
+type CriarIdiomaResponseObject interface {
+	VisitCriarIdiomaResponse(w http.ResponseWriter) error
+}
+
+type CriarIdioma201JSONResponse Idioma
+
+func (response CriarIdioma201JSONResponse) VisitCriarIdiomaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarIdioma409ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response CriarIdioma409ApplicationProblemPlusJSONResponse) VisitCriarIdiomaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarIdiomadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response CriarIdiomadefaultApplicationProblemPlusJSONResponse) VisitCriarIdiomaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverIdiomaRequestObject struct {
+	Id Id `json:"id"`
+}
+
+type RemoverIdiomaResponseObject interface {
+	VisitRemoverIdiomaResponse(w http.ResponseWriter) error
+}
+
+type RemoverIdioma204Response struct {
+}
+
+func (response RemoverIdioma204Response) VisitRemoverIdiomaResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RemoverIdioma404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response RemoverIdioma404ApplicationProblemPlusJSONResponse) VisitRemoverIdiomaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverIdiomadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response RemoverIdiomadefaultApplicationProblemPlusJSONResponse) VisitRemoverIdiomaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarIdiomaRequestObject struct {
+	Id   Id `json:"id"`
+	Body *EditarIdiomaJSONRequestBody
+}
+
+type EditarIdiomaResponseObject interface {
+	VisitEditarIdiomaResponse(w http.ResponseWriter) error
+}
+
+type EditarIdioma200JSONResponse Idioma
+
+func (response EditarIdioma200JSONResponse) VisitEditarIdiomaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarIdioma404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response EditarIdioma404ApplicationProblemPlusJSONResponse) VisitEditarIdiomaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarIdioma409ApplicationProblemPlusJSONResponse Erro
+
+func (response EditarIdioma409ApplicationProblemPlusJSONResponse) VisitEditarIdiomaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarIdiomadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response EditarIdiomadefaultApplicationProblemPlusJSONResponse) VisitEditarIdiomaResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
@@ -1452,8 +2844,414 @@ func (response EditarRealizacaodefaultApplicationProblemPlusJSONResponse) VisitE
 	return err
 }
 
+type ListarRessalvasRequestObject struct {
+}
+
+type ListarRessalvasResponseObject interface {
+	VisitListarRessalvasResponse(w http.ResponseWriter) error
+}
+
+type ListarRessalvas200JSONResponse []Ressalva
+
+func (response ListarRessalvas200JSONResponse) VisitListarRessalvasResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarRessalvasdefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ListarRessalvasdefaultApplicationProblemPlusJSONResponse) VisitListarRessalvasResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarRessalvaRequestObject struct {
+	Body *CriarRessalvaJSONRequestBody
+}
+
+type CriarRessalvaResponseObject interface {
+	VisitCriarRessalvaResponse(w http.ResponseWriter) error
+}
+
+type CriarRessalva201JSONResponse Ressalva
+
+func (response CriarRessalva201JSONResponse) VisitCriarRessalvaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarRessalvadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response CriarRessalvadefaultApplicationProblemPlusJSONResponse) VisitCriarRessalvaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverRessalvaRequestObject struct {
+	Id Id `json:"id"`
+}
+
+type RemoverRessalvaResponseObject interface {
+	VisitRemoverRessalvaResponse(w http.ResponseWriter) error
+}
+
+type RemoverRessalva204Response struct {
+}
+
+func (response RemoverRessalva204Response) VisitRemoverRessalvaResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RemoverRessalva404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response RemoverRessalva404ApplicationProblemPlusJSONResponse) VisitRemoverRessalvaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverRessalvadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response RemoverRessalvadefaultApplicationProblemPlusJSONResponse) VisitRemoverRessalvaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarRessalvaRequestObject struct {
+	Id   Id `json:"id"`
+	Body *EditarRessalvaJSONRequestBody
+}
+
+type EditarRessalvaResponseObject interface {
+	VisitEditarRessalvaResponse(w http.ResponseWriter) error
+}
+
+type EditarRessalva200JSONResponse Ressalva
+
+func (response EditarRessalva200JSONResponse) VisitEditarRessalvaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarRessalva404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response EditarRessalva404ApplicationProblemPlusJSONResponse) VisitEditarRessalvaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarRessalvadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response EditarRessalvadefaultApplicationProblemPlusJSONResponse) VisitEditarRessalvaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarTecnologiasRequestObject struct {
+}
+
+type ListarTecnologiasResponseObject interface {
+	VisitListarTecnologiasResponse(w http.ResponseWriter) error
+}
+
+type ListarTecnologias200JSONResponse []Tecnologia
+
+func (response ListarTecnologias200JSONResponse) VisitListarTecnologiasResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListarTecnologiasdefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response ListarTecnologiasdefaultApplicationProblemPlusJSONResponse) VisitListarTecnologiasResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarTecnologiaRequestObject struct {
+	Body *CriarTecnologiaJSONRequestBody
+}
+
+type CriarTecnologiaResponseObject interface {
+	VisitCriarTecnologiaResponse(w http.ResponseWriter) error
+}
+
+type CriarTecnologia201JSONResponse Tecnologia
+
+func (response CriarTecnologia201JSONResponse) VisitCriarTecnologiaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarTecnologia409ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response CriarTecnologia409ApplicationProblemPlusJSONResponse) VisitCriarTecnologiaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CriarTecnologiadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response CriarTecnologiadefaultApplicationProblemPlusJSONResponse) VisitCriarTecnologiaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverTecnologiaRequestObject struct {
+	Id Id `json:"id"`
+}
+
+type RemoverTecnologiaResponseObject interface {
+	VisitRemoverTecnologiaResponse(w http.ResponseWriter) error
+}
+
+type RemoverTecnologia204Response struct {
+}
+
+func (response RemoverTecnologia204Response) VisitRemoverTecnologiaResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RemoverTecnologia404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response RemoverTecnologia404ApplicationProblemPlusJSONResponse) VisitRemoverTecnologiaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RemoverTecnologiadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response RemoverTecnologiadefaultApplicationProblemPlusJSONResponse) VisitRemoverTecnologiaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarTecnologiaRequestObject struct {
+	Id   Id `json:"id"`
+	Body *EditarTecnologiaJSONRequestBody
+}
+
+type EditarTecnologiaResponseObject interface {
+	VisitEditarTecnologiaResponse(w http.ResponseWriter) error
+}
+
+type EditarTecnologia200JSONResponse Tecnologia
+
+func (response EditarTecnologia200JSONResponse) VisitEditarTecnologiaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarTecnologia404ApplicationProblemPlusJSONResponse struct {
+	ErroApplicationProblemPlusJSONResponse
+}
+
+func (response EditarTecnologia404ApplicationProblemPlusJSONResponse) VisitEditarTecnologiaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.ErroApplicationProblemPlusJSONResponse); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarTecnologia409ApplicationProblemPlusJSONResponse Erro
+
+func (response EditarTecnologia409ApplicationProblemPlusJSONResponse) VisitEditarTecnologiaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EditarTecnologiadefaultApplicationProblemPlusJSONResponse struct {
+	Body       Erro
+	StatusCode int
+}
+
+func (response EditarTecnologiadefaultApplicationProblemPlusJSONResponse) VisitEditarTecnologiaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+	// ListarCursos Lista os cursos, inclusive os inativos.
+	// (GET /api/cursos)
+	ListarCursos(ctx context.Context, request ListarCursosRequestObject) (ListarCursosResponseObject, error)
+	// CriarCurso Cria um curso.
+	// (POST /api/cursos)
+	CriarCurso(ctx context.Context, request CriarCursoRequestObject) (CriarCursoResponseObject, error)
+	// RemoverCurso Remove o curso e as ressalvas dele (RN19).
+	// (DELETE /api/cursos/{id})
+	RemoverCurso(ctx context.Context, request RemoverCursoRequestObject) (RemoverCursoResponseObject, error)
+	// EditarCurso Grava o curso inteiro; com ativo, também inativa ou reativa.
+	// (PUT /api/cursos/{id})
+	EditarCurso(ctx context.Context, request EditarCursoRequestObject) (EditarCursoResponseObject, error)
 	// ListarExperiencias Lista as experiências, inclusive as inativas.
 	// (GET /api/experiencias)
 	ListarExperiencias(ctx context.Context, request ListarExperienciasRequestObject) (ListarExperienciasResponseObject, error)
@@ -1466,9 +3264,33 @@ type StrictServerInterface interface {
 	// EditarExperiencia Grava a experiência inteira; com ativo, também inativa ou reativa.
 	// (PUT /api/experiencias/{id})
 	EditarExperiencia(ctx context.Context, request EditarExperienciaRequestObject) (EditarExperienciaResponseObject, error)
+	// ListarFormacoes Lista as formações, inclusive as inativas.
+	// (GET /api/formacoes)
+	ListarFormacoes(ctx context.Context, request ListarFormacoesRequestObject) (ListarFormacoesResponseObject, error)
+	// CriarFormacao Cria uma formação.
+	// (POST /api/formacoes)
+	CriarFormacao(ctx context.Context, request CriarFormacaoRequestObject) (CriarFormacaoResponseObject, error)
+	// RemoverFormacao Remove a formação e as ressalvas dela (RN19).
+	// (DELETE /api/formacoes/{id})
+	RemoverFormacao(ctx context.Context, request RemoverFormacaoRequestObject) (RemoverFormacaoResponseObject, error)
+	// EditarFormacao Grava a formação inteira; com ativo, também inativa ou reativa.
+	// (PUT /api/formacoes/{id})
+	EditarFormacao(ctx context.Context, request EditarFormacaoRequestObject) (EditarFormacaoResponseObject, error)
 	// ConsultarSaude Diz se a api e o banco estão no ar.
 	// (GET /api/health)
 	ConsultarSaude(ctx context.Context, request ConsultarSaudeRequestObject) (ConsultarSaudeResponseObject, error)
+	// ListarIdiomas Lista os idiomas, inclusive os inativos.
+	// (GET /api/idiomas)
+	ListarIdiomas(ctx context.Context, request ListarIdiomasRequestObject) (ListarIdiomasResponseObject, error)
+	// CriarIdioma Cria um idioma. O nome não pode repetir o de outro, e a repetição responde 409.
+	// (POST /api/idiomas)
+	CriarIdioma(ctx context.Context, request CriarIdiomaRequestObject) (CriarIdiomaResponseObject, error)
+	// RemoverIdioma Remove o idioma e as ressalvas dele (RN19).
+	// (DELETE /api/idiomas/{id})
+	RemoverIdioma(ctx context.Context, request RemoverIdiomaRequestObject) (RemoverIdiomaResponseObject, error)
+	// EditarIdioma Grava o idioma inteiro; com ativo, também inativa ou reativa.
+	// (PUT /api/idiomas/{id})
+	EditarIdioma(ctx context.Context, request EditarIdiomaRequestObject) (EditarIdiomaResponseObject, error)
 	// ConsultarPerfil Devolve o perfil da pessoa, ou 404 se ela ainda não o preencheu.
 	// (GET /api/perfil)
 	ConsultarPerfil(ctx context.Context, request ConsultarPerfilRequestObject) (ConsultarPerfilResponseObject, error)
@@ -1499,6 +3321,30 @@ type StrictServerInterface interface {
 	// EditarRealizacao Grava a realização inteira; com ativo, também inativa ou reativa.
 	// (PUT /api/realizacoes/{id})
 	EditarRealizacao(ctx context.Context, request EditarRealizacaoRequestObject) (EditarRealizacaoResponseObject, error)
+	// ListarRessalvas Lista as ressalvas.
+	// (GET /api/ressalvas)
+	ListarRessalvas(ctx context.Context, request ListarRessalvasRequestObject) (ListarRessalvasResponseObject, error)
+	// CriarRessalva Cria uma ressalva.
+	// (POST /api/ressalvas)
+	CriarRessalva(ctx context.Context, request CriarRessalvaRequestObject) (CriarRessalvaResponseObject, error)
+	// RemoverRessalva Remove a ressalva.
+	// (DELETE /api/ressalvas/{id})
+	RemoverRessalva(ctx context.Context, request RemoverRessalvaRequestObject) (RemoverRessalvaResponseObject, error)
+	// EditarRessalva Grava a ressalva inteira.
+	// (PUT /api/ressalvas/{id})
+	EditarRessalva(ctx context.Context, request EditarRessalvaRequestObject) (EditarRessalvaResponseObject, error)
+	// ListarTecnologias Lista as tecnologias, inclusive as inativas.
+	// (GET /api/tecnologias)
+	ListarTecnologias(ctx context.Context, request ListarTecnologiasRequestObject) (ListarTecnologiasResponseObject, error)
+	// CriarTecnologia Cria uma tecnologia. O nome não pode repetir o de outro, e a repetição responde 409.
+	// (POST /api/tecnologias)
+	CriarTecnologia(ctx context.Context, request CriarTecnologiaRequestObject) (CriarTecnologiaResponseObject, error)
+	// RemoverTecnologia Remove a tecnologia e as ressalvas dela (RN19).
+	// (DELETE /api/tecnologias/{id})
+	RemoverTecnologia(ctx context.Context, request RemoverTecnologiaRequestObject) (RemoverTecnologiaResponseObject, error)
+	// EditarTecnologia Grava a tecnologia inteira; com ativo, também inativa ou reativa.
+	// (PUT /api/tecnologias/{id})
+	EditarTecnologia(ctx context.Context, request EditarTecnologiaRequestObject) (EditarTecnologiaResponseObject, error)
 }
 
 // StrictHandlerFunc and StrictMiddlewareFunc are type aliases rather than
@@ -1541,6 +3387,120 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// ListarCursos operation middleware
+func (sh *strictHandler) ListarCursos(w http.ResponseWriter, r *http.Request) {
+	var request ListarCursosRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListarCursos(ctx, request.(ListarCursosRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListarCursos")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListarCursosResponseObject); ok {
+		if err := validResponse.VisitListarCursosResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CriarCurso operation middleware
+func (sh *strictHandler) CriarCurso(w http.ResponseWriter, r *http.Request) {
+	var request CriarCursoRequestObject
+
+	var body CriarCursoJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CriarCurso(ctx, request.(CriarCursoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CriarCurso")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CriarCursoResponseObject); ok {
+		if err := validResponse.VisitCriarCursoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RemoverCurso operation middleware
+func (sh *strictHandler) RemoverCurso(w http.ResponseWriter, r *http.Request, id Id) {
+	var request RemoverCursoRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.RemoverCurso(ctx, request.(RemoverCursoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RemoverCurso")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RemoverCursoResponseObject); ok {
+		if err := validResponse.VisitRemoverCursoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EditarCurso operation middleware
+func (sh *strictHandler) EditarCurso(w http.ResponseWriter, r *http.Request, id Id) {
+	var request EditarCursoRequestObject
+
+	request.Id = id
+
+	var body EditarCursoJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.EditarCurso(ctx, request.(EditarCursoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EditarCurso")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EditarCursoResponseObject); ok {
+		if err := validResponse.VisitEditarCursoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // ListarExperiencias operation middleware
@@ -1657,6 +3617,120 @@ func (sh *strictHandler) EditarExperiencia(w http.ResponseWriter, r *http.Reques
 	}
 }
 
+// ListarFormacoes operation middleware
+func (sh *strictHandler) ListarFormacoes(w http.ResponseWriter, r *http.Request) {
+	var request ListarFormacoesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListarFormacoes(ctx, request.(ListarFormacoesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListarFormacoes")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListarFormacoesResponseObject); ok {
+		if err := validResponse.VisitListarFormacoesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CriarFormacao operation middleware
+func (sh *strictHandler) CriarFormacao(w http.ResponseWriter, r *http.Request) {
+	var request CriarFormacaoRequestObject
+
+	var body CriarFormacaoJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CriarFormacao(ctx, request.(CriarFormacaoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CriarFormacao")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CriarFormacaoResponseObject); ok {
+		if err := validResponse.VisitCriarFormacaoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RemoverFormacao operation middleware
+func (sh *strictHandler) RemoverFormacao(w http.ResponseWriter, r *http.Request, id Id) {
+	var request RemoverFormacaoRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.RemoverFormacao(ctx, request.(RemoverFormacaoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RemoverFormacao")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RemoverFormacaoResponseObject); ok {
+		if err := validResponse.VisitRemoverFormacaoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EditarFormacao operation middleware
+func (sh *strictHandler) EditarFormacao(w http.ResponseWriter, r *http.Request, id Id) {
+	var request EditarFormacaoRequestObject
+
+	request.Id = id
+
+	var body EditarFormacaoJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.EditarFormacao(ctx, request.(EditarFormacaoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EditarFormacao")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EditarFormacaoResponseObject); ok {
+		if err := validResponse.VisitEditarFormacaoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ConsultarSaude operation middleware
 func (sh *strictHandler) ConsultarSaude(w http.ResponseWriter, r *http.Request) {
 	var request ConsultarSaudeRequestObject
@@ -1674,6 +3748,120 @@ func (sh *strictHandler) ConsultarSaude(w http.ResponseWriter, r *http.Request) 
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ConsultarSaudeResponseObject); ok {
 		if err := validResponse.VisitConsultarSaudeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListarIdiomas operation middleware
+func (sh *strictHandler) ListarIdiomas(w http.ResponseWriter, r *http.Request) {
+	var request ListarIdiomasRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListarIdiomas(ctx, request.(ListarIdiomasRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListarIdiomas")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListarIdiomasResponseObject); ok {
+		if err := validResponse.VisitListarIdiomasResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CriarIdioma operation middleware
+func (sh *strictHandler) CriarIdioma(w http.ResponseWriter, r *http.Request) {
+	var request CriarIdiomaRequestObject
+
+	var body CriarIdiomaJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CriarIdioma(ctx, request.(CriarIdiomaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CriarIdioma")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CriarIdiomaResponseObject); ok {
+		if err := validResponse.VisitCriarIdiomaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RemoverIdioma operation middleware
+func (sh *strictHandler) RemoverIdioma(w http.ResponseWriter, r *http.Request, id Id) {
+	var request RemoverIdiomaRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.RemoverIdioma(ctx, request.(RemoverIdiomaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RemoverIdioma")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RemoverIdiomaResponseObject); ok {
+		if err := validResponse.VisitRemoverIdiomaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EditarIdioma operation middleware
+func (sh *strictHandler) EditarIdioma(w http.ResponseWriter, r *http.Request, id Id) {
+	var request EditarIdiomaRequestObject
+
+	request.Id = id
+
+	var body EditarIdiomaJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.EditarIdioma(ctx, request.(EditarIdiomaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EditarIdioma")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EditarIdiomaResponseObject); ok {
+		if err := validResponse.VisitEditarIdiomaResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -1957,6 +4145,234 @@ func (sh *strictHandler) EditarRealizacao(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(EditarRealizacaoResponseObject); ok {
 		if err := validResponse.VisitEditarRealizacaoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListarRessalvas operation middleware
+func (sh *strictHandler) ListarRessalvas(w http.ResponseWriter, r *http.Request) {
+	var request ListarRessalvasRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListarRessalvas(ctx, request.(ListarRessalvasRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListarRessalvas")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListarRessalvasResponseObject); ok {
+		if err := validResponse.VisitListarRessalvasResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CriarRessalva operation middleware
+func (sh *strictHandler) CriarRessalva(w http.ResponseWriter, r *http.Request) {
+	var request CriarRessalvaRequestObject
+
+	var body CriarRessalvaJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CriarRessalva(ctx, request.(CriarRessalvaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CriarRessalva")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CriarRessalvaResponseObject); ok {
+		if err := validResponse.VisitCriarRessalvaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RemoverRessalva operation middleware
+func (sh *strictHandler) RemoverRessalva(w http.ResponseWriter, r *http.Request, id Id) {
+	var request RemoverRessalvaRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.RemoverRessalva(ctx, request.(RemoverRessalvaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RemoverRessalva")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RemoverRessalvaResponseObject); ok {
+		if err := validResponse.VisitRemoverRessalvaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EditarRessalva operation middleware
+func (sh *strictHandler) EditarRessalva(w http.ResponseWriter, r *http.Request, id Id) {
+	var request EditarRessalvaRequestObject
+
+	request.Id = id
+
+	var body EditarRessalvaJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.EditarRessalva(ctx, request.(EditarRessalvaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EditarRessalva")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EditarRessalvaResponseObject); ok {
+		if err := validResponse.VisitEditarRessalvaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListarTecnologias operation middleware
+func (sh *strictHandler) ListarTecnologias(w http.ResponseWriter, r *http.Request) {
+	var request ListarTecnologiasRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListarTecnologias(ctx, request.(ListarTecnologiasRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListarTecnologias")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListarTecnologiasResponseObject); ok {
+		if err := validResponse.VisitListarTecnologiasResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CriarTecnologia operation middleware
+func (sh *strictHandler) CriarTecnologia(w http.ResponseWriter, r *http.Request) {
+	var request CriarTecnologiaRequestObject
+
+	var body CriarTecnologiaJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CriarTecnologia(ctx, request.(CriarTecnologiaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CriarTecnologia")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CriarTecnologiaResponseObject); ok {
+		if err := validResponse.VisitCriarTecnologiaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RemoverTecnologia operation middleware
+func (sh *strictHandler) RemoverTecnologia(w http.ResponseWriter, r *http.Request, id Id) {
+	var request RemoverTecnologiaRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.RemoverTecnologia(ctx, request.(RemoverTecnologiaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RemoverTecnologia")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RemoverTecnologiaResponseObject); ok {
+		if err := validResponse.VisitRemoverTecnologiaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EditarTecnologia operation middleware
+func (sh *strictHandler) EditarTecnologia(w http.ResponseWriter, r *http.Request, id Id) {
+	var request EditarTecnologiaRequestObject
+
+	request.Id = id
+
+	var body EditarTecnologiaJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.EditarTecnologia(ctx, request.(EditarTecnologiaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EditarTecnologia")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EditarTecnologiaResponseObject); ok {
+		if err := validResponse.VisitEditarTecnologiaResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
