@@ -5,6 +5,11 @@
 - **RN01** — A base só muda por ação da pessoa. O que a IA propõe só é gravado com a confirmação dela.
 - **RN02** — Cada tecnologia tem um nível de domínio e um uso: profissional, pessoal, estudo ou não
   declarar. A marcada como não declarar nunca aparece num currículo como algo que a pessoa sabe.
+- **RN18** — Todo item da base, menos o perfil e as ressalvas, pode ser inativado e reativado. O inativo
+  continua na base, mas a análise e o currículo o ignoram, assim como os projetos e as realizações
+  ligados a ele.
+- **RN19** — Experiência ou projeto com realizações ou projetos ligados não pode ser removido. Remover
+  um item remove também as ressalvas dele.
 
 ## Vagas
 
