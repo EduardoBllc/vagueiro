@@ -2,9 +2,11 @@
 
 - **Pessoa**: quem usa o vagueiro; há uma só por instalação.
 - **Base**: tudo o que a pessoa pode comprovar: perfil, experiências, projetos, realizações,
-  tecnologias e ressalvas.
+  formações, cursos, idiomas, tecnologias e ressalvas.
 - **Item da base**: um registro da base que uma frase do currículo pode citar como origem.
 - **Realização**: um fato ligado a uma experiência ou a um projeto.
+- **Formação**: um curso acadêmico, com instituição, período e situação.
+- **Curso**: um curso livre ou uma certificação, com quem emitiu e, se houver, a data.
 - **Ressalva**: o que o currículo não pode dizer, sobre um item ou sobre a base inteira.
 - **Fonte**: de onde vêm vagas: colada, portal ou caixa de alertas.
 - **Vaga**: uma oportunidade, com um ou mais anúncios.
