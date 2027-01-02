@@ -3,8 +3,9 @@
 ## Base
 
 - **RN01** — A base só muda por ação da pessoa. O que a IA propõe só é gravado com a confirmação dela.
-- **RN02** — Cada tecnologia tem um nível de domínio e um uso: profissional, pessoal, estudo ou não
-  declarar. A marcada como não declarar nunca aparece num currículo como algo que a pessoa sabe.
+- **RN02** — Cada tecnologia tem um nível de domínio (básico, intermediário ou avançado) e um uso:
+  profissional, pessoal, estudo ou não declarar. A marcada como não declarar nunca aparece num currículo
+  como algo que a pessoa sabe.
 - **RN18** — Todo item da base, menos o perfil e as ressalvas, pode ser inativado e reativado. O inativo
   continua na base, mas a análise e o currículo o ignoram, assim como os projetos e as realizações
   ligados a ele.
@@ -27,7 +28,8 @@
 ## Currículo
 
 - **RN10** — Toda frase do currículo cita os itens da base de onde saiu. Sem origem, não entra.
-- **RN11** — Cargos, empresas, datas e situações são iguais aos da base.
+- **RN11** — Cargos, empresas, formações, instituições, cursos, níveis de idioma, datas e situações são
+  iguais aos da base.
 - **RN12** — O currículo respeita todas as ressalvas dos itens citados e as da base inteira.
 - **RN13** — Lacuna nunca aparece no currículo como algo que a pessoa tem.
 - **RN14** — Só fica disponível para baixar a versão que passou pela conferência. A frase reprovada é
